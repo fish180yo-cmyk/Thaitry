@@ -7,11 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>泰語影視跟讀</title>
+<title>泰語歌曲跟讀</title>
 <style>
 :root{--bg:#0F172A;--panel:#1E293B;--panel2:#172235;--blue:#3B82F6;--blue2:#2563EB;--text:#F1F5F9;--muted:#94A3B8;--line:#334155;--safe:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;height:100%;overscroll-behavior:none}
-body{min-height:100dvh}.app{width:100%;max-width:760px;margin:auto;min-height:100dvh;padding:0 14px calc(104px + var(--safe));display:flex;flex-direction:column;gap:12px}
+body{min-height:100dvh}.app{width:100%;max-width:760px;margin:auto;min-height:100dvh;padding:0 14px calc(108px + var(--safe));display:flex;flex-direction:column;gap:12px}
 header{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 2px 2px}
 .brand{font-size:18px;font-weight:750;letter-spacing:.04em}.sub{font-size:11px;color:var(--muted);margin-top:2px}
 button,input,textarea,select{font:inherit}button{border:0;color:var(--text);cursor:pointer;touch-action:manipulation}
@@ -44,6 +44,9 @@ button,input,textarea,select{font:inherit}button{border:0;color:var(--text);curs
 .roman{font-size:13px;color:#9fb2cb;letter-spacing:.02em;white-space:nowrap}
 .translation{text-align:center;font-size:clamp(17px,4vw,21px);color:#d5deeb;line-height:1.5}
 .empty{color:var(--muted);text-align:center;font-size:14px;line-height:1.8}
+.quick-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.mini-btn{background:#263449;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:#f1f5f9}
+.mini-btn.primary{background:var(--blue);border-color:transparent;font-weight:700}
 .list-wrap{background:var(--panel2);border:1px solid #26364d;border-radius:18px;padding:10px;min-height:160px}
 .list{display:flex;flex-direction:column;gap:7px;max-height:31vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#475569 transparent}
 .line{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;text-align:left;width:100%;background:#111c2e;border:1px solid transparent;border-radius:13px;padding:12px 10px}
@@ -51,32 +54,40 @@ button,input,textarea,select{font:inherit}button{border:0;color:var(--text);curs
 .num{font-size:12px;color:#9aa9bd;font-variant-numeric:tabular-nums;align-self:start;padding-top:2px}
 .line-main{min-width:0}.line-th{font-size:17px;font-weight:650;line-height:1.45;overflow-wrap:anywhere}.line-zh{font-size:13px;color:#9eacc0;margin-top:4px;line-height:1.4}
 .line-time{font-size:12px;color:#9aa9bd;font-variant-numeric:tabular-nums;white-space:nowrap;align-self:start;padding-top:3px}
-.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:linear-gradient(180deg,#172235f2,#111c2efc);border-top:1px solid #334155;padding:11px 14px calc(12px + var(--safe));backdrop-filter:blur(16px)}
-.controls{max-width:730px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:9px}
-.ctrl{width:54px;height:54px;border-radius:50%;background:#1b2a40;border:1px solid #3a4b64;display:grid;place-items:center;font-size:22px}
-.ctrl.primary{width:68px;height:68px;background:var(--blue);border:0;font-size:27px;box-shadow:0 5px 16px #2563eb55}
+.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:linear-gradient(180deg,#172235f2,#111c2efc);border-top:1px solid #334155;padding:10px 10px calc(11px + var(--safe));backdrop-filter:blur(16px)}
+.controls{max-width:740px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.ctrl{width:46px;height:46px;border-radius:50%;background:#1b2a40;border:1px solid #3a4b64;display:grid;place-items:center;font-size:19px}
+.ctrl.primary{width:60px;height:60px;background:var(--blue);border:0;font-size:24px;box-shadow:0 5px 16px #2563eb55}
 .ctrl.on{background:#234d86;border-color:#60a5fa;color:#bfdbfe}
-.ctrl:active,.load:active,.ghost:active{transform:scale(.97)}
-.ctrl-label{font-size:10px;color:#a9b8cb;text-align:center;margin-top:4px}
+.ctrl:active,.load:active,.ghost:active,.mini-btn:active{transform:scale(.97)}
+.ctrl-label{font-size:10px;color:#a9b8cb;text-align:center;margin-top:4px;white-space:nowrap}
 .control-item{display:flex;flex-direction:column;align-items:center;min-width:0}
-.scrub{max-width:730px;margin:0 auto 9px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
+.scrub{max-width:740px;margin:0 auto 9px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
 .scrub input{flex:1;accent-color:var(--blue);min-width:0}
 .overlay{position:fixed;inset:0;background:#020617c9;z-index:20;display:none;align-items:flex-end;justify-content:center;padding:14px}
-.overlay.show{display:flex}.dialog{width:100%;max-width:620px;background:#1e293b;border:1px solid #3b4b62;border-radius:20px;padding:18px;box-shadow:0 20px 60px #0008}
+.overlay.show{display:flex}.dialog{width:100%;max-width:620px;background:#1e293b;border:1px solid #3b4b62;border-radius:20px;padding:18px;box-shadow:0 20px 60px #0008;max-height:85dvh;overflow:auto}
 .dialog h2{font-size:18px;margin:0 0 7px}.dialog p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px}
-.dialog textarea{width:100%;min-height:220px;resize:vertical;background:#0b1424;border:1px solid var(--line);border-radius:12px;padding:12px;color:#e2e8f0;font:12px/1.6 ui-monospace,monospace}
-.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.primary-btn{background:var(--blue);border-radius:10px;padding:10px 15px;font-weight:700}.danger{color:#fca5a5}
+.dialog textarea{width:100%;min-height:200px;resize:vertical;background:#0b1424;border:1px solid var(--line);border-radius:12px;padding:12px;color:#e2e8f0;font:12px/1.6 ui-monospace,monospace}
+.dialog-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}.primary-btn{background:var(--blue);border-radius:10px;padding:10px 15px;font-weight:700}
 .settings{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 2px}.toggle{display:flex;align-items:center;gap:7px;background:#111c2e;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px}.toggle input{accent-color:var(--blue)}
 .speed{background:#111c2e;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px}
+.library-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.song-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#111c2e;border:1px solid #2c3d55;border-radius:13px;padding:12px}
+.song-item.active{border-color:#3b82f6;background:#1b3154}
+.song-meta{min-width:0;flex:1}
+.song-title{font-size:14px;font-weight:700;color:#f8fafc;line-height:1.4}
+.song-url-text{font-size:11px;color:#94a3b8;margin-top:3px;word-break:break-all}
+.song-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ext-link{font-size:12px;color:#93c5fd;text-decoration:none;padding:6px 8px;border-radius:8px;background:#1b2a40}
 .toast{position:fixed;left:50%;bottom:calc(112px + var(--safe));transform:translateX(-50%);z-index:30;background:#334155;color:white;padding:9px 14px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}.toast.show{opacity:1}
-@media(min-width:650px){.app{padding-top:10px}.list{max-height:340px}.bottom{padding-left:24px;padding-right:24px}}
+@media(min-width:650px){.app{padding-top:10px}.list{max-height:340px}.bottom{padding-left:24px;padding-right:24px}.ctrl{width:52px;height:52px;font-size:21px}.ctrl.primary{width:64px;height:64px;font-size:26px}}
 </style>
 </head>
 <body>
 <div class="app">
  <header>
-  <div><div class="brand">泰語影視跟讀</div><div class="sub">THAI SHADOWING · 逐詞跟讀練習</div></div>
-  <button class="ghost" id="importBtn">＋ 匯入字幕</button>
+  <div><div class="brand">泰語歌曲跟讀</div><div class="sub">THAI SONG SHADOWING · 貼上歌曲網址練唱</div></div>
+  <button class="ghost" id="importBtn">＋ 匯入歌詞</button>
  </header>
 
  <section class="video-card">
@@ -85,7 +96,7 @@ button,input,textarea,select{font:inherit}button{border:0;color:var(--text);curs
    <div id="playerFallback" class="player-fallback" hidden>
     <div class="fallback-inner">
      <div class="fallback-title" id="fallbackTitle">YouTube 無法在此頁面播放</div>
-     <div class="fallback-reason" id="fallbackReason">你仍可使用下方跟讀時間軸練習。</div>
+     <div class="fallback-reason" id="fallbackReason">你仍可使用下方跟讀時間軸練唱。</div>
      <div class="fallback-actions">
       <a id="youtubeWatch" class="youtube-link" href="#" target="_blank" rel="noopener">前往 YouTube 觀看影片 ↗</a>
       <button type="button" class="fallback-retry" id="retryPlayer">重新嘗試嵌入</button>
@@ -95,24 +106,25 @@ button,input,textarea,select{font:inherit}button{border:0;color:var(--text);curs
    </div>
   </div>
   <div class="video-url">
-   <input id="videoUrl" inputmode="url" autocomplete="off" placeholder="貼上 YouTube 網址…" aria-label="YouTube 網址">
+   <input id="videoUrl" inputmode="url" autocomplete="off" placeholder="貼上泰語歌曲 YouTube 網址…" aria-label="YouTube 歌曲網址">
    <button class="load" id="loadVideo">載入</button>
   </div>
-  <div class="status" id="status">範例影片已載入。若無法播放，請確認影片允許嵌入或使用 HTTPS 網址開啟。</div>
+  <div class="status" id="status">貼上歌曲 YouTube 網址並按「載入」，或從下方「歌曲庫」選擇範例歌曲。</div>
  </section>
 
- <div class="section-head"><span>目前句子 · SHADOWING</span><span class="time-now" id="clock">0:00.0</span></div>
+ <div class="section-head"><span>目前歌詞 · LYRICS</span><span class="time-now" id="clock">0:00.0</span></div>
  <section class="current" id="currentCard">
-  <div class="empty">按下播放，跟著影片時間練習泰語。</div>
+  <div class="empty">按下播放，跟著歌曲節奏練習泰語發音與歌詞。</div>
  </section>
 
- <div class="section-head"><span>字幕列表</span><span id="countLabel">03 句</span></div>
+ <div class="section-head"><span>歌詞列表</span><span id="countLabel">00 句</span></div>
  <section class="list-wrap"><div class="list" id="subtitleList"></div></section>
 </div>
 
 <div class="bottom">
  <div class="scrub"><span id="currentTime">0:00.0</span><input id="seek" type="range" min="0" max="100" value="0" step=".1"><span id="duration">--:--</span></div>
  <div class="controls">
+  <div class="control-item"><button class="ctrl" id="libraryBtn" aria-label="歌曲庫">♪</button><div class="ctrl-label">歌曲庫</div></div>
   <div class="control-item"><button class="ctrl" id="loopBtn" aria-label="單句循環">↻</button><div class="ctrl-label">單句循環</div></div>
   <div class="control-item"><button class="ctrl" id="prevBtn" aria-label="上一句">|◀</button><div class="ctrl-label">上一句</div></div>
   <div class="control-item"><button class="ctrl primary" id="playBtn" aria-label="播放">▶</button><div class="ctrl-label" id="playLabel">播放</div></div>
@@ -122,17 +134,29 @@ button,input,textarea,select{font:inherit}button{border:0;color:var(--text);curs
  </div>
 </div>
 
+<div class="overlay" id="libraryModal">
+ <div class="dialog">
+  <h2>泰語歌曲庫</h2>
+  <p>點選「載入歌曲」即可直接切換影片與對應歌詞；你也可以開啟外部 YouTube 連結。</p>
+  <div class="library-list" id="libraryList"></div>
+  <div class="dialog-actions"><button class="primary-btn" id="closeLibrary">關閉</button></div>
+ </div>
+</div>
 <div class="overlay" id="importModal">
  <div class="dialog">
-  <h2>匯入字幕 JSON</h2>
-  <p>請貼上字幕陣列。每句需包含 id、startTime、endTime、translation 與 tokens；tokens 每個詞包含 th 和 roman。</p>
-  <textarea id="jsonInput" spellcheck="false" aria-label="字幕 JSON"></textarea>
-  <div class="dialog-actions"><button class="ghost" id="cancelImport">取消</button><button class="primary-btn" id="applyImport">套用字幕</button></div>
+  <h2>匯入歌曲歌詞 JSON</h2>
+  <p>這份歌詞會自動綁定在目前歌曲（ID：<span id="importVid">-</span>）。可先按「複製 AI 歌詞指令」，貼上 YouTube 影片的 CC 字幕請 AI 轉成 JSON 再貼回這裡。</p>
+  <textarea id="jsonInput" spellcheck="false" aria-label="歌詞 JSON"></textarea>
+  <div class="dialog-actions">
+   <button class="ghost" id="copyPromptBtn">複製 AI 歌詞指令</button>
+   <button class="ghost" id="cancelImport">取消</button>
+   <button class="primary-btn" id="applyImport">套用並儲存</button>
+  </div>
  </div>
 </div>
 <div class="overlay" id="settingsModal">
  <div class="dialog">
-  <h2>跟讀顯示設定</h2>
+  <h2>練唱顯示設定</h2>
   <div class="settings">
    <label class="toggle"><input type="checkbox" id="romanToggle" checked> 顯示羅馬拼音</label>
    <label class="toggle"><input type="checkbox" id="translationToggle" checked> 顯示繁體中文</label>
@@ -144,17 +168,97 @@ button,input,textarea,select{font:inherit}button{border:0;color:var(--text);curs
 <div class="toast" id="toast"></div>
 
 <script>
-const SAMPLE_VIDEO_ID = "u8xSspF03QQ";
-let subtitles = [
- {id:1,startTime:30,endTime:34.5,translation:"媽媽，為什麼要這麼做？",tokens:[{th:"แม่",roman:"mâe"},{th:"ทำ",roman:"tham"},{th:"แบบ",roman:"bàep"},{th:"นี้",roman:"níi"},{th:"ทำไม",roman:"tham-mai"}]},
- {id:2,startTime:70,endTime:74,translation:"我也有一顆心／我也有感情。",tokens:[{th:"หนู",roman:"nǔu"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"มี",roman:"mii"},{th:"หัวใจ",roman:"hǔa-jai"}]},
- {id:3,startTime:144,endTime:148,translation:"Lada，拜託了。",tokens:[{th:"คุณแม่",roman:"khun-mâe"},{th:"Lada",roman:"Lada"},{th:"ขอร้อง",roman:"khɔ̌ɔ-rɔ́ɔng"}]}
+const SONG_1_ID = "MeEqOOH-2eE";
+const SONG_2_ID = "eLqZLkxMy-Y";
+const STORAGE_KEY = "thai_song_shadowing_lyrics_v2";
+
+// 內建範例一與範例二：各自嚴格綁定專屬 videoId，不會互相混淆
+const BUILTIN_SONGS = [
+ {
+  id: SONG_1_ID,
+  label: "範例一 · Wine I hate you? (MeEqOOH-2eE)",
+  url: "https://youtu.be/MeEqOOH-2eE?si=yjix77Z3c1Civ5tn",
+  lyrics: [
+   {id:1,startTime:17.0,endTime:26.0,translation:"親吻你的櫻桃紅唇，像品酒般輕啜我，說著「請討厭我吧」，越是禁止就越是…",tokens:[{th:"Kiss your cherry lips",roman:"Kiss your cherry lips"},{th:"Come sip me like a wine",roman:"Come sip me like a wine"},{th:"พูด",roman:"phûut"},{th:"ว่า",roman:"wâa"},{th:"Hate me please",roman:"Hate me please"},{th:"ยิ่ง",roman:"yîng"},{th:"ห้าม",roman:"hâam"},{th:"เท่าไหร่",roman:"thâo-rài"},{th:"ยิ่ง",roman:"yîng"}]},
+   {id:2,startTime:26.0,endTime:30.0,translation:"越想再靠近一點，Wine I hate you?",tokens:[{th:"อยาก",roman:"yàak"},{th:"เข้าใกล้ๆ",roman:"khâo-klâi-klâi"},{th:"อีก",roman:"ìik"},{th:"Wine I hate you?",roman:"Wine I hate you?"}]},
+   {id:3,startTime:30.0,endTime:38.0,translation:"親吻你的櫻桃紅唇，你究竟討厭我哪一點，我甚至都不知道",tokens:[{th:"Kiss your cherry lips",roman:"Kiss your cherry lips"},{th:"เธอ",roman:"thoe"},{th:"เกลียด",roman:"klìat"},{th:"ฉัน",roman:"chǎn"},{th:"ตรงไหน",roman:"trong-nǎi"},{th:"I don't even know",roman:"I don't even know"}]},
+   {id:4,startTime:38.0,endTime:47.0,translation:"但你越是推開，我就越想把你拉近；嘴上說著別靠近，但你卻從未離開",tokens:[{th:"แต่",roman:"tàe"},{th:"ยิ่ง",roman:"yîng"},{th:"เธอ",roman:"thoe"},{th:"ผลักไส",roman:"phlàk-sǎi"},{th:"I wanna pull you close",roman:"I wanna pull you close"},{th:"บอก",roman:"bɔ̀ɔk"},{th:"ว่า",roman:"wâa"},{th:"อย่า",roman:"yàa"},{th:"มา",roman:"maa"},{th:"ใกล้",roman:"klâi"},{th:"แต่",roman:"tàe"},{th:"เธอ",roman:"thoe"},{th:"ไม่เคย",roman:"mâi-khoei"},{th:"go",roman:"go"}]},
+   {id:5,startTime:47.0,endTime:55.0,translation:"你的眼神已經出賣了你，你早就知道，畢竟我們彼此不合",tokens:[{th:"สายตา",roman:"sǎai-taa"},{th:"เธอ",roman:"thoe"},{th:"มัน",roman:"man"},{th:"ฟ้อง",roman:"fɔ́ɔng"},{th:"you already know",roman:"you already know"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"เรา",roman:"rao"},{th:"ไม่",roman:"mâi"},{th:"ชอบ",roman:"chɔ̂ɔp"},{th:"กัน",roman:"kan"}]},
+   {id:6,startTime:55.0,endTime:63.0,translation:"那就盡情享受吧，因為我討厭你，只展現給我看就好",tokens:[{th:"Then let's just have fun",roman:"Then let's just have fun"},{th:"Cuz I hate you",roman:"Cuz I hate you"},{th:"โชว์",roman:"choo"},{th:"แค่",roman:"khâe"},{th:"ให้",roman:"hâi"},{th:"ฉัน",roman:"chǎn"},{th:"ดู",roman:"duu"}]},
+   {id:7,startTime:63.0,endTime:71.0,translation:"不需要讓任何人知道，互相利用的冤家，親吻你的櫻桃紅唇",tokens:[{th:"ไม่",roman:"mâi"},{th:"ต้อง",roman:"tɔ̂ng"},{th:"ให้",roman:"hâi"},{th:"ใคร",roman:"khrai"},{th:"รู้",roman:"rúu"},{th:"Enemies with benefits",roman:"Enemies with benefits"},{th:"Kiss your cherry lips",roman:"Kiss your cherry lips"}]},
+   {id:8,startTime:71.0,endTime:81.0,translation:"像品酒般輕啜我，說著「請討厭我吧」，越是禁止就越想再靠近一點，Wine I hate you?",tokens:[{th:"Come sip me like a wine",roman:"Come sip me like a wine"},{th:"พูด",roman:"phûut"},{th:"ว่า",roman:"wâa"},{th:"Hate me please",roman:"Hate me please"},{th:"ยิ่ง",roman:"yîng"},{th:"ห้าม",roman:"hâam"},{th:"เท่าไหร่",roman:"thâo-rài"},{th:"ยิ่ง",roman:"yîng"},{th:"อยาก",roman:"yàak"},{th:"เข้าใกล้ๆ",roman:"khâo-klâi-klâi"},{th:"อีก",roman:"ìik"},{th:"Wine I hate you?",roman:"Wine I hate you?"}]},
+   {id:9,startTime:81.0,endTime:86.0,translation:"親吻你的櫻桃紅唇",tokens:[{th:"Kiss your cherry lips",roman:"Kiss your cherry lips"}]},
+   {id:10,startTime:104.0,endTime:112.0,translation:"你翻了個白眼卻還是沒走，裝作若無其事卻依然回覆",tokens:[{th:"You roll your eyes",roman:"You roll your eyes"},{th:"แต่",roman:"tàe"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"ยัง",roman:"yang"},{th:"ไม่",roman:"mâi"},{th:"ไป",roman:"pai"},{th:"ไหน",roman:"nǎi"},{th:"Act like you're fine",roman:"Act like you're fine"},{th:"แต่",roman:"tàe"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"ยัง",roman:"yang"},{th:"reply",roman:"reply"}]},
+   {id:11,startTime:112.0,endTime:121.0,translation:"我們說好這是最後一次，但每晚卻還是在一起，最終並肩而眠",tokens:[{th:"We say",roman:"We say"},{th:"ครั้ง",roman:"khráng"},{th:"สุดท้าย",roman:"sùt-tháai"},{th:"แต่",roman:"tàe"},{th:"อยู่",roman:"yùu"},{th:"ด้วยกัน",roman:"dûai-kan"},{th:"every night end up side by side",roman:"every night end up side by side"}]},
+   {id:12,startTime:121.0,endTime:130.0,translation:"畢竟我們彼此不合，那就盡情享受吧，因為我討厭你",tokens:[{th:"ก็",roman:"gɔ̂ɔ"},{th:"เรา",roman:"rao"},{th:"ไม่",roman:"mâi"},{th:"ชอบ",roman:"chɔ̂ɔp"},{th:"กัน",roman:"kan"},{th:"Then let's just have fun",roman:"Then let's just have fun"},{th:"Cuz I hate you",roman:"Cuz I hate you"}]},
+   {id:13,startTime:130.0,endTime:137.0,translation:"只展現給我看就好，不需要讓任何人知道，互相利用的冤家",tokens:[{th:"โชว์",roman:"choo"},{th:"แค่",roman:"khâe"},{th:"ให้",roman:"hâi"},{th:"ฉัน",roman:"chǎn"},{th:"ดู",roman:"duu"},{th:"ไม่",roman:"mâi"},{th:"ต้อง",roman:"tɔ̂ng"},{th:"ให้",roman:"hâi"},{th:"ใคร",roman:"khrai"},{th:"รู้",roman:"rúu"},{th:"Enemies with benefits",roman:"Enemies with benefits"}]},
+   {id:14,startTime:137.0,endTime:146.0,translation:"親吻你的櫻桃紅唇，像品酒般輕啜我，說著「請討厭我吧」，越是禁止就越是…",tokens:[{th:"Kiss your cherry lips",roman:"Kiss your cherry lips"},{th:"Come sip me like a wine",roman:"Come sip me like a wine"},{th:"พูด",roman:"phûut"},{th:"ว่า",roman:"wâa"},{th:"Hate me please",roman:"Hate me please"},{th:"ยิ่ง",roman:"yîng"},{th:"ห้าม",roman:"hâam"},{th:"เท่าไหร่",roman:"thâo-rài"},{th:"ยิ่ง",roman:"yîng"}]},
+   {id:15,startTime:146.0,endTime:150.0,translation:"越想再靠近一點，Wine I hate you?",tokens:[{th:"อยาก",roman:"yàak"},{th:"เข้าใกล้ๆ",roman:"khâo-klâi-klâi"},{th:"อีก",roman:"ìik"},{th:"Wine I hate you?",roman:"Wine I hate you?"}]}
+  ]
+ },
+ {
+  id: SONG_2_ID,
+  label: "範例二 · ย้ำย้ำ (eLqZLkxMy-Y)",
+  url: "https://youtu.be/eLqZLkxMy-Y?si=mkigOk5PlKtOrIKM",
+  lyrics: [
+   {id:1,startTime:4.0,endTime:13.0,translation:"自從你離開我之後，從那時起我的心就變得脆弱",tokens:[{th:"ตั้งแต่",roman:"tâng-tàe"},{th:"เธอ",roman:"thoe"},{th:"เดิน",roman:"doen"},{th:"ออกจาก",roman:"ɔ̀ɔk-jàak"},{th:"ฉัน",roman:"chǎn"},{th:"ไป",roman:"pai"},{th:"ตั้งแต่",roman:"tâng-tàe"},{th:"นั้น",roman:"nán"},{th:"หัว",roman:"hǔa"},{th:"ใจ",roman:"jai"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"อ่อน",roman:"ɔ̀ɔn"}]},
+   {id:2,startTime:13.0,endTime:20.0,translation:"然後一天又一天、一晚又一晚地過去",tokens:[{th:"แล้ว",roman:"láew"},{th:"ผ่าน",roman:"phàan"},{th:"มา",roman:"maa"},{th:"ผ่าน",roman:"phàan"},{th:"ไป",roman:"pai"},{th:"กี่",roman:"gìi"},{th:"วัน",roman:"wan"},{th:"กี่",roman:"gìi"},{th:"คืน",roman:"khuen"}]},
+   {id:3,startTime:20.0,endTime:28.0,translation:"還是跟以前一樣，依然想著那些過去的事",tokens:[{th:"ก็",roman:"gɔ̂ɔ"},{th:"เหมือน",roman:"mǔan"},{th:"เดิม",roman:"doem"},{th:"ยัง",roman:"yang"},{th:"คิดถึง",roman:"khít-thǔeng"},{th:"เรื่องราว",roman:"rûang-raao"},{th:"เดิมๆ",roman:"doem-doem"},{th:"ที่",roman:"thîi"}]},
+   {id:4,startTime:28.0,endTime:36.0,translation:"無論走到哪裡、去到多遠，都有你的身影在那個地方",tokens:[{th:"พ้น",roman:"phón"},{th:"พา",roman:"phaa"},{th:"ไป",roman:"pai"},{th:"ถึง",roman:"thǔeng"},{th:"ไหน",roman:"nǎi"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"มี",roman:"mii"},{th:"ภาพ",roman:"phâap"},{th:"เธอ",roman:"thoe"},{th:"อยู่",roman:"yùu"},{th:"ตรง",roman:"trong"},{th:"นั้น",roman:"nán"}]},
+   {id:5,startTime:36.0,endTime:45.0,translation:"那個我和你曾經一起坐著的地方，在不久前的那一天",tokens:[{th:"ตรง",roman:"trong"},{th:"ที่",roman:"thîi"},{th:"ฉัน",roman:"chǎn"},{th:"และ",roman:"láe"},{th:"เธอ",roman:"thoe"},{th:"เคย",roman:"khoei"},{th:"นั่ง",roman:"nâng"},{th:"ด้วยกัน",roman:"dûai-kan"},{th:"เมื่อ",roman:"mûa"},{th:"วันก่อน",roman:"wan-gɔ̀ɔn"}]},
+   {id:6,startTime:45.0,endTime:53.0,translation:"知道，也明白，說你有別人了",tokens:[{th:"รู้",roman:"rúu"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"รู้",roman:"rúu"},{th:"ว่า",roman:"wâa"},{th:"เธอ",roman:"thoe"},{th:"มี",roman:"mii"},{th:"เขา",roman:"khǎo"}]},
+   {id:7,startTime:53.0,endTime:64.0,translation:"也知道我們的事，大概再也回不去了",tokens:[{th:"ก็",roman:"gɔ̂ɔ"},{th:"รู้",roman:"rúu"},{th:"ว่า",roman:"wâa"},{th:"เรื่อง",roman:"rûang"},{th:"ของ",roman:"khɔ̌ɔng"},{th:"เรา",roman:"rao"},{th:"มัน",roman:"man"},{th:"คง",roman:"khong"},{th:"กลับ",roman:"klàp"},{th:"มา",roman:"maa"},{th:"ไม่",roman:"mâi"},{th:"ได้",roman:"dâai"}]},
+   {id:8,startTime:64.0,endTime:70.0,translation:"在沒有你的日子裡，試著看看……（自動字幕辨識略帶雜訊）",tokens:[{th:"ใน",roman:"nai"},{th:"วันที่",roman:"wan-thîi"},{th:"ไม่มี",roman:"mâi-mii"},{th:"เธอ",roman:"thoe"},{th:"ลอง",roman:"lɔɔng"},{th:"ขันดู",roman:"khǎn-duu"},{th:"วางป๊าใน",roman:"waang-bpáa-nai"}]},
+   {id:9,startTime:70.0,endTime:80.0,translation:"在寂寞孤單的夜晚，我也還是想著你，也不明白為什麼要回想起那些事",tokens:[{th:"คืน",roman:"khuen"},{th:"ที่",roman:"thîi"},{th:"มัน",roman:"man"},{th:"เหงียบเหงา",roman:"ngìap-ngǎo"},{th:"ฉัน",roman:"chǎn"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"คืนถึง",roman:"khuen-thǔeng"},{th:"เธอ",roman:"thoe"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"ไม่รู้",roman:"mâi-rúu"},{th:"ทำไม",roman:"tham-mai"},{th:"ต้อง",roman:"tɔ̂ng"},{th:"คืน",roman:"khuen"},{th:"ทั้งที่",roman:"tháng-thîi"},{th:"เขา",roman:"khǎo"}]},
+   {id:10,startTime:80.0,endTime:82.0,translation:"沒有生命、沒有心，我應該要能堅強起來了，但時間過了多久……",tokens:[{th:"ไม่มีชีวิต",roman:"mâi-mii-chii-wít"},{th:"ไม่ใจ",roman:"mâi-jai"},{th:"ฉันควร",roman:"chǎn-khuan"},{th:"เข้มแข็ง",roman:"khêm-khǎeng"},{th:"ได้แล้ว",roman:"dâai-láew"},{th:"แต่วันเวลา",roman:"tàe-wan-wee-laa"},{th:"ไปนานเท่าไหร่",roman:"pai-naan-thâo-rài"},{th:"จอ",roman:"jɔɔ"}]},
+   {id:11,startTime:82.0,endTime:102.0,translation:"想起過去的日子，希望能讓時光倒流，讓你回到我身邊",tokens:[{th:"นึกถึง",roman:"núek-thǔeng"},{th:"วันดีๆ",roman:"wan-dii-dii"},{th:"ที่ผ่านมานาน",roman:"thîi-phàan-maa-naan"},{th:"อยากจะ",roman:"yàak-jà"},{th:"ย้อน",roman:"yɔ́ɔn"},{th:"ให้",roman:"hâi"},{th:"เธอ",roman:"thoe"},{th:"กลับมา",roman:"klàp-maa"},{th:"กับมาหา",roman:"kàp-maa-hǎa"},{th:"คน",roman:"khon"}]},
+   {id:12,startTime:102.0,endTime:109.0,translation:"像這樣的人，因為今天我沒有你，就活著吧",tokens:[{th:"ดัง",roman:"dang"},{th:"คนนี้",roman:"khon-níi"},{th:"เพราะ",roman:"phrɔ́"},{th:"วันนี้",roman:"wan-níi"},{th:"ฉันนั้น",roman:"chǎn-nán"},{th:"ไม่มีเธอ",roman:"mâi-mii-thoe"},{th:"มัน",roman:"man"},{th:"อยู่",roman:"yùu"},{th:"เว้ย",roman:"wóei"}]},
+   {id:13,startTime:109.0,endTime:118.0,translation:"撐不住了，撐不住了，這裡好可怕，我不想待在這裡",tokens:[{th:"อยู่ไม่ไหว",roman:"yùu-mâi-wǎi"},{th:"อยู่ไม่ไหว",roman:"yùu-mâi-wǎi"},{th:"เฮ้ย",roman:"hə̂əi"},{th:"อยู่ไม่ไหว",roman:"yùu-mâi-wǎi"},{th:"บ้านนี้",roman:"bâan-níi"},{th:"มันน่ากลัว",roman:"man-nâa-klua"},{th:"กลัวๆ",roman:"klua-klua"},{th:"อัยกูไม่อยาก",roman:"ai-kuu-mâi-yàak"},{th:"อยู่",roman:"yùu"},{th:"กูไม่อยากอยู่",roman:"kuu-mâi-yàak-yùu"},{th:"กูไม่อยากอยู่ที่",roman:"kuu-mâi-yàak-yùu-thîi"}]},
+   {id:14,startTime:118.0,endTime:126.0,translation:"這裡是哪裡，那裡是愛嗎？觀眾們、先生們，快來加油吧",tokens:[{th:"นี่ที่ไหน",roman:"nîi-thîi-nǎi"},{th:"ที่นั่นที่รักหรือเปล่า",roman:"thîi-nân-thîi-rák-rǔue-plào"},{th:"จ๊ะจุ๊บๆ",roman:"já-júp-júp"},{th:"คุณผู้ชม",roman:"khun-phûu-chom"},{th:"คุณชิคุณคัคครับ",roman:"khun-chí-khun-khák-khráp"},{th:"เชียร์",roman:"chia"},{th:"มา",roman:"maa"}]},
+   {id:15,startTime:126.0,endTime:134.0,translation:"好了，先生，我不知道、我不知道、我不知道",tokens:[{th:"แล้วครับ",roman:"láew-khráp"},{th:"คุณชิครับ",roman:"khun-chí-khráp"},{th:"ผมไม่รู้",roman:"phǒm-mâi-rúu"},{th:"ผมไม่รู้",roman:"phǒm-mâi-rúu"},{th:"ผมไม่รู้",roman:"phǒm-mâi-rúu"},{th:"ผมไม่รู้",roman:"phǒm-mâi-rúu"}]},
+   {id:16,startTime:134.0,endTime:139.0,translation:"說你有別人了",tokens:[{th:"ว่า",roman:"wâa"},{th:"เธอ",roman:"thoe"},{th:"มี",roman:"mii"},{th:"เขา",roman:"khǎo"}]},
+   {id:17,startTime:139.0,endTime:150.0,translation:"也知道我們的事，大概再也回不去了",tokens:[{th:"ก็",roman:"gɔ̂ɔ"},{th:"รู้",roman:"rúu"},{th:"ว่า",roman:"wâa"},{th:"เรื่อง",roman:"rûang"},{th:"ของ",roman:"khɔ̌ɔng"},{th:"เรา",roman:"rao"},{th:"มัน",roman:"man"},{th:"คง",roman:"khong"},{th:"กลับ",roman:"klàp"},{th:"มา",roman:"maa"},{th:"ไม่ได้",roman:"mâi-dâai"}]},
+   {id:18,startTime:150.0,endTime:157.0,translation:"在沒有你的日子裡，世界似乎變得空蕩寂寞，在寂寞的夜晚",tokens:[{th:"ใน",roman:"nai"},{th:"วันที่ไม่มีเธอ",roman:"wan-thîi-mâi-mii-thoe"},{th:"โลกซงดูวางป๋า",roman:"lôok-song-duu-waang-bpǎa"},{th:"ในคืนที่มันเหงียบ",roman:"nai-khuen-thîi-man-ngìap"}]},
+   {id:19,startTime:157.0,endTime:166.0,translation:"孤單時我也還是想著你，也不知道為什麼要回想起那些事",tokens:[{th:"เหงา",roman:"ngǎo"},{th:"ฉันก็คิดถึงเธอ",roman:"chǎn-gɔ̂ɔ-khít-thǔeng-thoe"},{th:"ก็ไม่",roman:"gɔ̂ɔ-mâi"},{th:"รู้ทำไม",roman:"rúu-tham-mai"},{th:"ต้องคืน",roman:"tɔ̂ng-khuen"},{th:"ทั้งที่เขาไปมี",roman:"tháng-thîi-khǎo-pai-mii"}]},
+   {id:20,startTime:166.0,endTime:173.0,translation:"生命不換心，我應該要能忘記了，但時間流逝……",tokens:[{th:"ชีวิต",roman:"chii-wít"},{th:"ไม่แลกใจ",roman:"mâi-lâek-jai"},{th:"ฉันควรซังได้แล้ว",roman:"chǎn-khuan-sang-dâai-láew"},{th:"แต่วันเวลาผ่าน",roman:"tàe-wan-wee-laa-phàan"}]},
+   {id:21,startTime:173.0,endTime:179.0,translation:"經過了多久，卻總是想起過去的那些日子",tokens:[{th:"ไปนานเท่าไหร่",roman:"pai-naan-thâo-rài"},{th:"จับก็นึกถึง",roman:"jàp-gɔ̂ɔ-núek-thǔeng"},{th:"วันดีๆที่",roman:"wan-dii-dii-thîi"}]},
+   {id:22,startTime:179.0,endTime:187.0,translation:"經歷了許多事，希望能讓時光倒流，讓你回到原本的那個人身邊",tokens:[{th:"ผ่านมามากมาย",roman:"phàan-maa-mâak-maai"},{th:"อยากจะย้อนให้",roman:"yàak-jà-yɔ́ɔn-hâi"},{th:"เธอกลับมากับมาหา",roman:"thoe-klàp-maa-kàp-maa-hǎa"},{th:"คนเดิมคน",roman:"khon-doem-khon"}]},
+   {id:23,startTime:187.0,endTime:194.0,translation:"這段旋律裡，因為今天我沒有你，就這樣活著吧",tokens:[{th:"นี้เพราะวันนี้",roman:"níi-phrɔ́-wan-níi"},{th:"ฉันนั้นไม่มีเธอมัน",roman:"chǎn-nán-mâi-mii-thoe-man"},{th:"อยู่",roman:"yùu"}]},
+   {id:24,startTime:194.0,endTime:201.0,translation:"我不想待著，我不想待著……（自動字幕辨識略帶雜訊）",tokens:[{th:"กูไม่อยากอยู่",roman:"kuu-mâi-yàak-yùu"},{th:"กูไม่อยากอยู่",roman:"kuu-mâi-yàak-yùu"},{th:"กูไม่อยากอยู่ไม่อยากอยู่",roman:"kuu-mâi-yàak-yùu-mâi-yàak-yùu"},{th:"กูไม่",roman:"kuu-mâi"},{th:"อยากยุ",roman:"yàak-yú"},{th:"กูไม่",roman:"kuu-mâi"}]},
+   {id:25,startTime:201.0,endTime:206.0,translation:"不想混在一起，不想待在這裡……（自動字幕辨識略帶雜訊）",tokens:[{th:"อยากแยะ",roman:"yàak-yáe"},{th:"กูไม่อยากแยะ",roman:"kuu-mâi-yàak-yáe"},{th:"อยู่กูแมะยะ",roman:"yùu-kuu-máe-yá"}]}
+  ]
+ }
 ];
+
+function getBuiltinMap(){
+ const map={};
+ BUILTIN_SONGS.forEach(s=>{map[s.id]=[...s.lyrics];});
+ return map;
+}
+function loadSavedMap(){
+ const builtin=getBuiltinMap();
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  const parsed=raw?JSON.parse(raw):{};
+  return {...builtin,...(parsed&&typeof parsed==="object"?parsed:{})};
+ }catch(e){
+  return builtin;
+ }
+}
+function saveLyricsForVideo(vid, list){
+ lyricsByVideo[vid]=list;
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(lyricsByVideo));
+ }catch(e){}
+}
+
+let lyricsByVideo = loadSavedMap();
+let activeVideoId = SONG_1_ID;
+let subtitles = Array.isArray(lyricsByVideo[activeVideoId]) ? [...lyricsByVideo[activeVideoId]] : [];
 
 let player=null, playerReady=false, currentIndex=-1, loopEnabled=false, isSeeking=false;
 let showRoman=true, showTranslation=true;
 let timelineMode=false, timerPlaying=false, timerTime=0, timerLastStamp=0;
-let lastPlayerError=null;
 const $=id=>document.getElementById(id);
 
 function isHttpProtocol(){
@@ -182,14 +286,86 @@ function getVideoId(raw){
  return null;
 }
 function currentVideoId(){
- return getVideoId($("videoUrl").value)||SAMPLE_VIDEO_ID;
+ return getVideoId($("videoUrl").value)||activeVideoId||SONG_1_ID;
+}
+function buildLyricPrompt(vid){
+ return `請幫我針對 YouTube 歌曲影片（ID：${vid}，網址：https://www.youtube.com/watch?v=${vid}）整理泰語跟讀歌詞 JSON。\n我會在下方貼上該影片的 CC 字幕或歌詞；請把每句泰文斷詞放入 tokens（每詞含 th 泰文與 roman 羅馬拼音＋聲調），並附上合理的 startTime、endTime（秒數）與繁體中文 translation。只輸出純 JSON 陣列：\n[{"id":1,"startTime":10.0,"endTime":14.0,"translation":"...","tokens":[{"th":"...","roman":"..."}]}]\n\n【請在下方貼上 CC 歌詞】\n`;
+}
+function copyLyricPrompt(){
+ const vid=currentVideoId();
+ const text=buildLyricPrompt(vid);
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(()=>toast("已複製 AI 歌詞指令！")).catch(()=>openImportWithPrompt(text));
+ }else{
+  openImportWithPrompt(text);
+ }
+}
+function openImportWithPrompt(text){
+ $("importVid").textContent=currentVideoId();
+ $("jsonInput").value=text;
+ $("importModal").classList.add("show");
+ toast("已放入指令範本，貼上 CC 歌詞交給 AI 即可產生 JSON。");
 }
 function updateYoutubeLink(id){
- $("youtubeWatch").href="https://www.youtube.com/watch?v="+encodeURIComponent(id||SAMPLE_VIDEO_ID);
+ $("youtubeWatch").href="https://www.youtube.com/watch?v="+encodeURIComponent(id||SONG_1_ID);
 }
 function setPlayButton(playing){
  $("playBtn").textContent=playing?"Ⅱ":"▶";
  $("playLabel").textContent=playing?"暫停":"播放";
+}
+function renderLibrary(){
+ const items=[...BUILTIN_SONGS];
+ Object.keys(lyricsByVideo).forEach(vid=>{
+  if(!items.some(item=>item.id===vid)&&Array.isArray(lyricsByVideo[vid])&&lyricsByVideo[vid].length){
+   items.push({
+    id:vid,
+    label:`自訂歌曲 (${vid})`,
+    url:`https://www.youtube.com/watch?v=${vid}`,
+    lyrics:lyricsByVideo[vid]
+   });
+  }
+ });
+ $("libraryList").innerHTML=items.map(item=>{
+  const isAct=item.id===activeVideoId;
+  const cnt=Array.isArray(lyricsByVideo[item.id])?lyricsByVideo[item.id].length:0;
+  return `<div class="song-item ${isAct?"active":""}">
+   <div class="song-meta">
+    <div class="song-title">${escapeHtml(item.label)} · ${cnt} 句</div>
+    <div class="song-url-text">${escapeHtml(item.url)}</div>
+   </div>
+   <div class="song-actions">
+    <a class="ext-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">YouTube ↗</a>
+    <button type="button" class="mini-btn primary" data-load-song="${escapeHtml(item.id)}" data-song-url="${escapeHtml(item.url)}">載入</button>
+   </div>
+  </div>`;
+ }).join("");
+ $("libraryList").querySelectorAll("[data-load-song]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   const vid=btn.dataset.loadSong;
+   const customUrl=btn.dataset.songUrl;
+   $("videoUrl").value=customUrl||("https://www.youtube.com/watch?v="+vid);
+   $("libraryModal").classList.remove("show");
+   loadVideo(vid, customUrl);
+  });
+ });
+}
+function switchLyricsForVideo(vid){
+ activeVideoId=vid;
+ // 嚴格依 vid 查詢，找不到時清空為 []，絕不沿用其他影片的範例
+ const found=lyricsByVideo[vid];
+ subtitles=Array.isArray(found)&&found.length?[...found]:[];
+ currentIndex=-1;
+ $("clock").textContent=fmt(0);
+ $("currentTime").textContent=fmt(0);
+ $("seek").value=0;
+ renderCurrent(-1);
+ renderList();
+ renderLibrary();
+ if(subtitles.length){
+  $("status").textContent=`已載入歌曲 ${vid} 專屬歌詞（共 ${subtitles.length} 句）。`;
+ }else{
+  $("status").textContent=`歌曲 ${vid} 尚無專屬歌詞。可複製指令請 AI 整理後匯入。`;
+ }
 }
 function resetPlayerDom(){
  const wrap=document.querySelector(".player-wrap");
@@ -205,7 +381,6 @@ function showFallback(errorCode, id){
  timelineMode=true;
  playerReady=false;
  timerPlaying=false;
- lastPlayerError=errorCode;
  const panel=$("playerFallback");
  panel.hidden=false;
  updateYoutubeLink(id);
@@ -213,24 +388,17 @@ function showFallback(errorCode, id){
  let reason="";
  if(errorCode===153){
   const localHint=!isHttpProtocol()
-   ? `\n\n【偵測到目前協定為 ${window.location.protocol}】本機檔案（content:// 或 file://）在手機瀏覽器上缺少合法的 http/https 來源資訊，是觸發 153 的常見原因。`
+   ? `\n\n【偵測到目前協定為 ${window.location.protocol}】本機檔案缺少合法 http/https 來源資訊。`
    : "";
-  reason="YouTube 未收到可辨識的 HTTP Referer／用戶端來源資訊，或目前嵌入環境受限。" + localHint + "\n建議將此 HTML 放到 HTTPS 網頁空間（例如 GitHub Pages、Vercel 或 AI 線上預覽）開啟；也可先使用內建跟讀時間軸練習。";
+  reason="YouTube 未收到可辨識的 HTTP Referer／用戶端來源資訊，或目前嵌入環境受限。" + localHint + "\n建議使用 HTTPS 網址開啟；也可先使用內建跟讀時間軸練唱。";
  }else if(errorCode===150||errorCode===101){
-  title="這部影片不允許外部嵌入播放";
-  reason="影片作者或權利方可能已關閉外部網站嵌入播放。你仍可點選「前往 YouTube 觀看影片」，或使用內建跟讀時間軸練習。";
- }else if(errorCode===2){
-  reason="影片 ID 或影片網址可能無效。請檢查網址後重新載入。你也可以先使用內建跟讀時間軸。";
- }else if(errorCode===5){
-  reason="HTML5 播放器發生解碼或播放錯誤，可能與瀏覽器、影片格式或裝置環境有關。";
- }else if(errorCode===100){
-  reason="找不到這部影片；影片可能已刪除、設為私人，或網址有誤。";
+  title="這首歌曲影片不允許外部嵌入播放";
+  reason="歌曲權利方可能已關閉外部網站嵌入播放。你仍可點選「前往 YouTube 觀看影片」，或使用內建跟讀時間軸練唱。";
  }else{
-  reason="可能是本機檔案來源受限、影片不允許外部嵌入，或瀏覽器環境不支援。你仍可使用內建跟讀時間軸。";
+  reason="可能是影片不允許外部嵌入，或瀏覽器環境不支援。你仍可使用內建跟讀時間軸。";
  }
  $("fallbackTitle").textContent=title;
  $("fallbackReason").textContent=reason;
- $("status").textContent="已切換為跟讀時間軸備援模式。按下底部播放鍵即可依字幕時間練習。";
  setPlayButton(false);
  toast("YouTube 無法嵌入播放（"+errorCode+"），已提供跟讀時間軸備援。");
 }
@@ -242,19 +410,16 @@ function enableTimelineMode(){
  $("playerFallback").hidden=false;
  updateYoutubeLink(currentVideoId());
  $("fallbackTitle").textContent="跟讀時間軸備援模式";
- $("fallbackReason").textContent="目前使用內建計時器。播放、暫停、字幕跳轉與單句循環仍可正常操作。";
- $("status").textContent="跟讀時間軸備援模式已啟用；不需要 YouTube 播放器也能練習。";
+ $("fallbackReason").textContent="目前使用內建計時器。播放、暫停、歌詞跳轉與單句循環仍可正常操作。";
  setPlayButton(timerPlaying);
 }
-function loadVideo(id){
+function loadVideo(id, preferredUrl=""){
  if(!/^[\w-]{11}$/.test(id)){toast("無法辨識 YouTube videoId，請檢查網址。");return}
- $("videoUrl").value="https://www.youtube.com/watch?v="+id;
+ $("videoUrl").value=preferredUrl||("https://www.youtube.com/watch?v="+id);
  updateYoutubeLink(id);
- $("status").textContent="正在載入影片…";
  $("playerFallback").hidden=true;
- timelineMode=false;timerPlaying=false;timerTime=0;currentIndex=-1;
- $("clock").textContent=fmt(0);$("currentTime").textContent=fmt(0);
- renderCurrent(-1);renderList();
+ timelineMode=false;timerPlaying=false;timerTime=0;
+ switchLyricsForVideo(id);
  if(player&&player.loadVideoById){
   try{player.loadVideoById({videoId:id,startSeconds:0});}
   catch(e){showFallback(153,id);}
@@ -263,7 +428,6 @@ function loadVideo(id){
   createPlayer(id);
  }else{
   $("status").textContent="YouTube API 尚未載入，請稍候或使用跟讀時間軸備援模式。";
-  toast("播放器 API 尚未就緒。");
  }
 }
 function createPlayer(videoId){
@@ -280,7 +444,7 @@ function createPlayer(videoId){
     playerReady=true;
     if(!timelineMode){
      $("playerFallback").hidden=true;
-     $("status").textContent="影片播放器就緒。可點選字幕跳轉，或播放影片同步跟讀。";
+     $("status").textContent=`歌曲 ${videoId} 播放器就緒（目前歌詞：${subtitles.length} 句）。`;
     }
     $("duration").textContent=fmt(player.getDuration()||0);
    },
@@ -309,8 +473,16 @@ function activeAt(t){
 }
 function renderCurrent(idx){
  const card=$("currentCard");
+ if(!subtitles.length){
+  card.innerHTML=`<div class="empty">這首歌曲（${escapeHtml(activeVideoId)}）尚未建立歌詞。<br>複製 YouTube CC 字幕交給 AI 轉成 JSON，再按「＋ 匯入歌詞」貼上即可練唱。</div><div class="quick-actions"><button type="button" class="mini-btn primary" id="quickCopyPrompt">複製 AI 歌詞指令</button><button type="button" class="mini-btn" id="quickOpenImport">貼上 JSON 歌詞</button></div>`;
+  const cp=$("quickCopyPrompt");
+  const op=$("quickOpenImport");
+  if(cp)cp.onclick=copyLyricPrompt;
+  if(op)op.onclick=()=>$("importBtn").click();
+  return;
+ }
  if(idx<0){
-  card.innerHTML='<div class="empty">目前沒有對應字幕。<br>可點選下方句子直接跳轉，或匯入自己的字幕 JSON。</div>';
+  card.innerHTML='<div class="empty">目前沒有對應歌詞區間。<br>可點選下方歌詞直接跳轉，或跟著歌曲播放。</div>';
   return;
  }
  const line=subtitles[idx];
@@ -321,6 +493,11 @@ function escapeHtml(s){
  return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function renderList(){
+ if(!subtitles.length){
+  $("subtitleList").innerHTML='<div class="empty" style="padding:20px 10px;">尚無此歌曲的歌詞列表。</div>';
+  $("countLabel").textContent="00 句";
+  return;
+ }
  $("subtitleList").innerHTML=subtitles.map((s,i)=>`<button class="line ${i===currentIndex?"active":""}" data-index="${i}"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="line-main"><div class="line-th">${s.tokens.map(t=>escapeHtml(t.th)).join(" ")}</div><div class="line-zh">${escapeHtml(s.translation)}</div></span><span class="line-time">${fmt(s.startTime)}</span></button>`).join("");
  $("countLabel").textContent=String(subtitles.length).padStart(2,"0")+" 句";
  $("subtitleList").querySelectorAll(".line").forEach(btn=>btn.addEventListener("click",()=>jumpTo(Number(btn.dataset.index))));
@@ -336,9 +513,10 @@ function updateActive(idx){
  }
 }
 function getDuration(){
- if(timelineMode)return Math.max(180,...subtitles.map(s=>s.endTime+2));
- if(playerReady&&player&&player.getDuration)return player.getDuration()||Math.max(180,...subtitles.map(s=>s.endTime+2));
- return Math.max(180,...subtitles.map(s=>s.endTime+2));
+ const subMax=subtitles.length?Math.max(...subtitles.map(s=>s.endTime+2)):180;
+ if(timelineMode)return Math.max(180,subMax);
+ if(playerReady&&player&&player.getDuration)return player.getDuration()||Math.max(180,subMax);
+ return Math.max(180,subMax);
 }
 function seekToTime(t, shouldPlay=true){
  timerTime=Math.max(0,t);
@@ -379,7 +557,7 @@ function tick(){
  }
  $("clock").textContent=fmt(t);$("currentTime").textContent=fmt(t);$("duration").textContent=fmt(d);
  if(!isSeeking){$("seek").max=Math.max(d,1);$("seek").value=Math.min(t,d);}
- if(loopEnabled&&currentIndex>=0&&t>=subtitles[currentIndex].endTime){
+ if(loopEnabled&&currentIndex>=0&&subtitles[currentIndex]&&t>=subtitles[currentIndex].endTime){
   const loopIndex=currentIndex;
   const start=subtitles[loopIndex].startTime;
   if(timelineMode){timerTime=start;timerLastStamp=Date.now();}
@@ -402,30 +580,49 @@ function validData(data){
 }
 
 $("loadVideo").onclick=()=>{
- const id=getVideoId($("videoUrl").value);
+ const raw=$("videoUrl").value.trim();
+ const id=getVideoId(raw);
  if(!id){toast("請貼上有效的 youtube.com/watch?v= 或 youtu.be 網址。");return}
- loadVideo(id);
+ loadVideo(id, raw);
 };
 $("videoUrl").addEventListener("keydown",e=>{if(e.key==="Enter")$("loadVideo").click()});
-$("importBtn").onclick=()=>{$("jsonInput").value=JSON.stringify(subtitles,null,2);$("importModal").classList.add("show")};
+
+$("libraryBtn").onclick=()=>{
+ renderLibrary();
+ $("libraryModal").classList.add("show");
+};
+$("closeLibrary").onclick=()=>$("libraryModal").classList.remove("show");
+
+$("importBtn").onclick=()=>{
+ const vid=currentVideoId();
+ $("importVid").textContent=vid;
+ $("jsonInput").value=subtitles.length?JSON.stringify(subtitles,null,2):"";
+ $("importModal").classList.add("show");
+};
 $("cancelImport").onclick=()=>$("importModal").classList.remove("show");
+$("copyPromptBtn").onclick=copyLyricPrompt;
 $("applyImport").onclick=()=>{
  try{
-  subtitles=validData(JSON.parse($("jsonInput").value));
-  currentIndex=-1;renderList();renderCurrent(-1);
+  const parsed=validData(JSON.parse($("jsonInput").value));
+  const vid=currentVideoId();
+  activeVideoId=vid;
+  subtitles=parsed;
+  saveLyricsForVideo(vid,subtitles);
+  currentIndex=-1;renderList();renderCurrent(-1);renderLibrary();
   $("importModal").classList.remove("show");
   $("seek").max=getDuration();
-  toast("字幕已套用，共 "+subtitles.length+" 句。");
+  $("status").textContent=`已儲存歌曲 ${vid} 的歌詞，共 ${subtitles.length} 句。`;
+  toast("歌詞已套用並記住，共 "+subtitles.length+" 句。");
  }catch(e){toast(e.message)}
 };
+
 $("settingsBtn").onclick=()=>$("settingsModal").classList.add("show");
 $("closeSettings").onclick=()=>$("settingsModal").classList.remove("show");
 $("romanToggle").onchange=e=>{showRoman=e.target.checked;renderCurrent(currentIndex)};
 $("translationToggle").onchange=e=>{showTranslation=e.target.checked;renderCurrent(currentIndex)};
 $("speedSelect").onchange=e=>{
  const rate=Number(e.target.value);
- if(timelineMode){}
- else if(playerReady&&player)player.setPlaybackRate(rate);
+ if(!timelineMode&&playerReady&&player)player.setPlaybackRate(rate);
 };
 $("loopBtn").onclick=()=>{
  loopEnabled=!loopEnabled;$("loopBtn").classList.toggle("on",loopEnabled);
@@ -488,8 +685,10 @@ $("fullBtn").onclick=()=>{
 };
 
 renderList();
-$("videoUrl").value="https://www.youtube.com/watch?v="+SAMPLE_VIDEO_ID;
-updateYoutubeLink(SAMPLE_VIDEO_ID);
+renderCurrent(-1);
+renderLibrary();
+$("videoUrl").value="https://youtu.be/MeEqOOH-2eE?si=yjix77Z3c1Civ5tn";
+updateYoutubeLink(SONG_1_ID);
 </script>
 </body>
 </html>
