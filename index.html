@@ -2829,8 +2829,7 @@ function showFallback(errorCode, id){
 
 【偵測到目前協定為 ${window.location.protocol}】本機檔案缺少合法 http/https 來源資訊。`
    : "";
-  reason="YouTube 未收到可辨識的 HTTP Referer／用戶端來源資訊，或目前嵌入環境受限。" + localHint + "
-建議使用 HTTPS 網址開啟；也可先使用內建跟讀時間軸練唱。";
+  reason="YouTube 未收到可辨識的 HTTP Referer／用戶端來源資訊，或目前嵌入環境受限。" + localHint + "\n建議使用 HTTPS 網址開啟；也可先使用內建跟讀時間軸練唱。";
  }else if(errorCode===150||errorCode===101){
   title="這首歌曲影片不允許外部嵌入播放";
   reason="歌曲權利方可能已關閉外部網站嵌入播放。你仍可點選「前往 YouTube 觀看影片」，或使用內建跟讀時間軸練唱。";
