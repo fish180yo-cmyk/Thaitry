@@ -137,7 +137,7 @@ button,input,textarea,select{font:inherit}button{border:0;color:var(--text);curs
 <div class="overlay" id="libraryModal">
  <div class="dialog">
   <h2>泰語歌曲庫</h2>
-  <p>點選「載入歌曲」即可直接切換影片與對應歌詞；你也可以開啟外部 YouTube 連結。</p>
+  <p>點選「載入」即可直接切換影片與對應歌詞；你也可以開啟外部 YouTube 連結。</p>
   <div class="library-list" id="libraryList"></div>
   <div class="dialog-actions"><button class="primary-btn" id="closeLibrary">關閉</button></div>
  </div>
@@ -170,64 +170,2496 @@ button,input,textarea,select{font:inherit}button{border:0;color:var(--text);curs
 <script>
 const SONG_1_ID = "MeEqOOH-2eE";
 const SONG_2_ID = "eLqZLkxMy-Y";
-const STORAGE_KEY = "thai_song_shadowing_lyrics_v2";
+const SONG_3_ID = "izdYe0gO1FU";
+const STORAGE_KEY = "thai_song_shadowing_lyrics_v3";
 
-// 內建範例一與範例二：各自嚴格綁定專屬 videoId，不會互相混淆
+// 內建範例一、範例二與範例三：各自嚴格綁定專屬 videoId，不會互相混淆
 const BUILTIN_SONGS = [
- {
-  id: SONG_1_ID,
-  label: "範例一 · Wine I hate you? (MeEqOOH-2eE)",
-  url: "https://youtu.be/MeEqOOH-2eE?si=yjix77Z3c1Civ5tn",
-  lyrics: [
-   {id:1,startTime:17.0,endTime:26.0,translation:"親吻你的櫻桃紅唇，像品酒般輕啜我，說著「請討厭我吧」，越是禁止就越是…",tokens:[{th:"Kiss your cherry lips",roman:"Kiss your cherry lips"},{th:"Come sip me like a wine",roman:"Come sip me like a wine"},{th:"พูด",roman:"phûut"},{th:"ว่า",roman:"wâa"},{th:"Hate me please",roman:"Hate me please"},{th:"ยิ่ง",roman:"yîng"},{th:"ห้าม",roman:"hâam"},{th:"เท่าไหร่",roman:"thâo-rài"},{th:"ยิ่ง",roman:"yîng"}]},
-   {id:2,startTime:26.0,endTime:30.0,translation:"越想再靠近一點，Wine I hate you?",tokens:[{th:"อยาก",roman:"yàak"},{th:"เข้าใกล้ๆ",roman:"khâo-klâi-klâi"},{th:"อีก",roman:"ìik"},{th:"Wine I hate you?",roman:"Wine I hate you?"}]},
-   {id:3,startTime:30.0,endTime:38.0,translation:"親吻你的櫻桃紅唇，你究竟討厭我哪一點，我甚至都不知道",tokens:[{th:"Kiss your cherry lips",roman:"Kiss your cherry lips"},{th:"เธอ",roman:"thoe"},{th:"เกลียด",roman:"klìat"},{th:"ฉัน",roman:"chǎn"},{th:"ตรงไหน",roman:"trong-nǎi"},{th:"I don't even know",roman:"I don't even know"}]},
-   {id:4,startTime:38.0,endTime:47.0,translation:"但你越是推開，我就越想把你拉近；嘴上說著別靠近，但你卻從未離開",tokens:[{th:"แต่",roman:"tàe"},{th:"ยิ่ง",roman:"yîng"},{th:"เธอ",roman:"thoe"},{th:"ผลักไส",roman:"phlàk-sǎi"},{th:"I wanna pull you close",roman:"I wanna pull you close"},{th:"บอก",roman:"bɔ̀ɔk"},{th:"ว่า",roman:"wâa"},{th:"อย่า",roman:"yàa"},{th:"มา",roman:"maa"},{th:"ใกล้",roman:"klâi"},{th:"แต่",roman:"tàe"},{th:"เธอ",roman:"thoe"},{th:"ไม่เคย",roman:"mâi-khoei"},{th:"go",roman:"go"}]},
-   {id:5,startTime:47.0,endTime:55.0,translation:"你的眼神已經出賣了你，你早就知道，畢竟我們彼此不合",tokens:[{th:"สายตา",roman:"sǎai-taa"},{th:"เธอ",roman:"thoe"},{th:"มัน",roman:"man"},{th:"ฟ้อง",roman:"fɔ́ɔng"},{th:"you already know",roman:"you already know"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"เรา",roman:"rao"},{th:"ไม่",roman:"mâi"},{th:"ชอบ",roman:"chɔ̂ɔp"},{th:"กัน",roman:"kan"}]},
-   {id:6,startTime:55.0,endTime:63.0,translation:"那就盡情享受吧，因為我討厭你，只展現給我看就好",tokens:[{th:"Then let's just have fun",roman:"Then let's just have fun"},{th:"Cuz I hate you",roman:"Cuz I hate you"},{th:"โชว์",roman:"choo"},{th:"แค่",roman:"khâe"},{th:"ให้",roman:"hâi"},{th:"ฉัน",roman:"chǎn"},{th:"ดู",roman:"duu"}]},
-   {id:7,startTime:63.0,endTime:71.0,translation:"不需要讓任何人知道，互相利用的冤家，親吻你的櫻桃紅唇",tokens:[{th:"ไม่",roman:"mâi"},{th:"ต้อง",roman:"tɔ̂ng"},{th:"ให้",roman:"hâi"},{th:"ใคร",roman:"khrai"},{th:"รู้",roman:"rúu"},{th:"Enemies with benefits",roman:"Enemies with benefits"},{th:"Kiss your cherry lips",roman:"Kiss your cherry lips"}]},
-   {id:8,startTime:71.0,endTime:81.0,translation:"像品酒般輕啜我，說著「請討厭我吧」，越是禁止就越想再靠近一點，Wine I hate you?",tokens:[{th:"Come sip me like a wine",roman:"Come sip me like a wine"},{th:"พูด",roman:"phûut"},{th:"ว่า",roman:"wâa"},{th:"Hate me please",roman:"Hate me please"},{th:"ยิ่ง",roman:"yîng"},{th:"ห้าม",roman:"hâam"},{th:"เท่าไหร่",roman:"thâo-rài"},{th:"ยิ่ง",roman:"yîng"},{th:"อยาก",roman:"yàak"},{th:"เข้าใกล้ๆ",roman:"khâo-klâi-klâi"},{th:"อีก",roman:"ìik"},{th:"Wine I hate you?",roman:"Wine I hate you?"}]},
-   {id:9,startTime:81.0,endTime:86.0,translation:"親吻你的櫻桃紅唇",tokens:[{th:"Kiss your cherry lips",roman:"Kiss your cherry lips"}]},
-   {id:10,startTime:104.0,endTime:112.0,translation:"你翻了個白眼卻還是沒走，裝作若無其事卻依然回覆",tokens:[{th:"You roll your eyes",roman:"You roll your eyes"},{th:"แต่",roman:"tàe"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"ยัง",roman:"yang"},{th:"ไม่",roman:"mâi"},{th:"ไป",roman:"pai"},{th:"ไหน",roman:"nǎi"},{th:"Act like you're fine",roman:"Act like you're fine"},{th:"แต่",roman:"tàe"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"ยัง",roman:"yang"},{th:"reply",roman:"reply"}]},
-   {id:11,startTime:112.0,endTime:121.0,translation:"我們說好這是最後一次，但每晚卻還是在一起，最終並肩而眠",tokens:[{th:"We say",roman:"We say"},{th:"ครั้ง",roman:"khráng"},{th:"สุดท้าย",roman:"sùt-tháai"},{th:"แต่",roman:"tàe"},{th:"อยู่",roman:"yùu"},{th:"ด้วยกัน",roman:"dûai-kan"},{th:"every night end up side by side",roman:"every night end up side by side"}]},
-   {id:12,startTime:121.0,endTime:130.0,translation:"畢竟我們彼此不合，那就盡情享受吧，因為我討厭你",tokens:[{th:"ก็",roman:"gɔ̂ɔ"},{th:"เรา",roman:"rao"},{th:"ไม่",roman:"mâi"},{th:"ชอบ",roman:"chɔ̂ɔp"},{th:"กัน",roman:"kan"},{th:"Then let's just have fun",roman:"Then let's just have fun"},{th:"Cuz I hate you",roman:"Cuz I hate you"}]},
-   {id:13,startTime:130.0,endTime:137.0,translation:"只展現給我看就好，不需要讓任何人知道，互相利用的冤家",tokens:[{th:"โชว์",roman:"choo"},{th:"แค่",roman:"khâe"},{th:"ให้",roman:"hâi"},{th:"ฉัน",roman:"chǎn"},{th:"ดู",roman:"duu"},{th:"ไม่",roman:"mâi"},{th:"ต้อง",roman:"tɔ̂ng"},{th:"ให้",roman:"hâi"},{th:"ใคร",roman:"khrai"},{th:"รู้",roman:"rúu"},{th:"Enemies with benefits",roman:"Enemies with benefits"}]},
-   {id:14,startTime:137.0,endTime:146.0,translation:"親吻你的櫻桃紅唇，像品酒般輕啜我，說著「請討厭我吧」，越是禁止就越是…",tokens:[{th:"Kiss your cherry lips",roman:"Kiss your cherry lips"},{th:"Come sip me like a wine",roman:"Come sip me like a wine"},{th:"พูด",roman:"phûut"},{th:"ว่า",roman:"wâa"},{th:"Hate me please",roman:"Hate me please"},{th:"ยิ่ง",roman:"yîng"},{th:"ห้าม",roman:"hâam"},{th:"เท่าไหร่",roman:"thâo-rài"},{th:"ยิ่ง",roman:"yîng"}]},
-   {id:15,startTime:146.0,endTime:150.0,translation:"越想再靠近一點，Wine I hate you?",tokens:[{th:"อยาก",roman:"yàak"},{th:"เข้าใกล้ๆ",roman:"khâo-klâi-klâi"},{th:"อีก",roman:"ìik"},{th:"Wine I hate you?",roman:"Wine I hate you?"}]}
-  ]
- },
- {
-  id: SONG_2_ID,
-  label: "範例二 · ย้ำย้ำ (eLqZLkxMy-Y)",
-  url: "https://youtu.be/eLqZLkxMy-Y?si=mkigOk5PlKtOrIKM",
-  lyrics: [
-   {id:1,startTime:4.0,endTime:13.0,translation:"自從你離開我之後，從那時起我的心就變得脆弱",tokens:[{th:"ตั้งแต่",roman:"tâng-tàe"},{th:"เธอ",roman:"thoe"},{th:"เดิน",roman:"doen"},{th:"ออกจาก",roman:"ɔ̀ɔk-jàak"},{th:"ฉัน",roman:"chǎn"},{th:"ไป",roman:"pai"},{th:"ตั้งแต่",roman:"tâng-tàe"},{th:"นั้น",roman:"nán"},{th:"หัว",roman:"hǔa"},{th:"ใจ",roman:"jai"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"อ่อน",roman:"ɔ̀ɔn"}]},
-   {id:2,startTime:13.0,endTime:20.0,translation:"然後一天又一天、一晚又一晚地過去",tokens:[{th:"แล้ว",roman:"láew"},{th:"ผ่าน",roman:"phàan"},{th:"มา",roman:"maa"},{th:"ผ่าน",roman:"phàan"},{th:"ไป",roman:"pai"},{th:"กี่",roman:"gìi"},{th:"วัน",roman:"wan"},{th:"กี่",roman:"gìi"},{th:"คืน",roman:"khuen"}]},
-   {id:3,startTime:20.0,endTime:28.0,translation:"還是跟以前一樣，依然想著那些過去的事",tokens:[{th:"ก็",roman:"gɔ̂ɔ"},{th:"เหมือน",roman:"mǔan"},{th:"เดิม",roman:"doem"},{th:"ยัง",roman:"yang"},{th:"คิดถึง",roman:"khít-thǔeng"},{th:"เรื่องราว",roman:"rûang-raao"},{th:"เดิมๆ",roman:"doem-doem"},{th:"ที่",roman:"thîi"}]},
-   {id:4,startTime:28.0,endTime:36.0,translation:"無論走到哪裡、去到多遠，都有你的身影在那個地方",tokens:[{th:"พ้น",roman:"phón"},{th:"พา",roman:"phaa"},{th:"ไป",roman:"pai"},{th:"ถึง",roman:"thǔeng"},{th:"ไหน",roman:"nǎi"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"มี",roman:"mii"},{th:"ภาพ",roman:"phâap"},{th:"เธอ",roman:"thoe"},{th:"อยู่",roman:"yùu"},{th:"ตรง",roman:"trong"},{th:"นั้น",roman:"nán"}]},
-   {id:5,startTime:36.0,endTime:45.0,translation:"那個我和你曾經一起坐著的地方，在不久前的那一天",tokens:[{th:"ตรง",roman:"trong"},{th:"ที่",roman:"thîi"},{th:"ฉัน",roman:"chǎn"},{th:"และ",roman:"láe"},{th:"เธอ",roman:"thoe"},{th:"เคย",roman:"khoei"},{th:"นั่ง",roman:"nâng"},{th:"ด้วยกัน",roman:"dûai-kan"},{th:"เมื่อ",roman:"mûa"},{th:"วันก่อน",roman:"wan-gɔ̀ɔn"}]},
-   {id:6,startTime:45.0,endTime:53.0,translation:"知道，也明白，說你有別人了",tokens:[{th:"รู้",roman:"rúu"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"รู้",roman:"rúu"},{th:"ว่า",roman:"wâa"},{th:"เธอ",roman:"thoe"},{th:"มี",roman:"mii"},{th:"เขา",roman:"khǎo"}]},
-   {id:7,startTime:53.0,endTime:64.0,translation:"也知道我們的事，大概再也回不去了",tokens:[{th:"ก็",roman:"gɔ̂ɔ"},{th:"รู้",roman:"rúu"},{th:"ว่า",roman:"wâa"},{th:"เรื่อง",roman:"rûang"},{th:"ของ",roman:"khɔ̌ɔng"},{th:"เรา",roman:"rao"},{th:"มัน",roman:"man"},{th:"คง",roman:"khong"},{th:"กลับ",roman:"klàp"},{th:"มา",roman:"maa"},{th:"ไม่",roman:"mâi"},{th:"ได้",roman:"dâai"}]},
-   {id:8,startTime:64.0,endTime:70.0,translation:"在沒有你的日子裡，試著看看……（自動字幕辨識略帶雜訊）",tokens:[{th:"ใน",roman:"nai"},{th:"วันที่",roman:"wan-thîi"},{th:"ไม่มี",roman:"mâi-mii"},{th:"เธอ",roman:"thoe"},{th:"ลอง",roman:"lɔɔng"},{th:"ขันดู",roman:"khǎn-duu"},{th:"วางป๊าใน",roman:"waang-bpáa-nai"}]},
-   {id:9,startTime:70.0,endTime:80.0,translation:"在寂寞孤單的夜晚，我也還是想著你，也不明白為什麼要回想起那些事",tokens:[{th:"คืน",roman:"khuen"},{th:"ที่",roman:"thîi"},{th:"มัน",roman:"man"},{th:"เหงียบเหงา",roman:"ngìap-ngǎo"},{th:"ฉัน",roman:"chǎn"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"คืนถึง",roman:"khuen-thǔeng"},{th:"เธอ",roman:"thoe"},{th:"ก็",roman:"gɔ̂ɔ"},{th:"ไม่รู้",roman:"mâi-rúu"},{th:"ทำไม",roman:"tham-mai"},{th:"ต้อง",roman:"tɔ̂ng"},{th:"คืน",roman:"khuen"},{th:"ทั้งที่",roman:"tháng-thîi"},{th:"เขา",roman:"khǎo"}]},
-   {id:10,startTime:80.0,endTime:82.0,translation:"沒有生命、沒有心，我應該要能堅強起來了，但時間過了多久……",tokens:[{th:"ไม่มีชีวิต",roman:"mâi-mii-chii-wít"},{th:"ไม่ใจ",roman:"mâi-jai"},{th:"ฉันควร",roman:"chǎn-khuan"},{th:"เข้มแข็ง",roman:"khêm-khǎeng"},{th:"ได้แล้ว",roman:"dâai-láew"},{th:"แต่วันเวลา",roman:"tàe-wan-wee-laa"},{th:"ไปนานเท่าไหร่",roman:"pai-naan-thâo-rài"},{th:"จอ",roman:"jɔɔ"}]},
-   {id:11,startTime:82.0,endTime:102.0,translation:"想起過去的日子，希望能讓時光倒流，讓你回到我身邊",tokens:[{th:"นึกถึง",roman:"núek-thǔeng"},{th:"วันดีๆ",roman:"wan-dii-dii"},{th:"ที่ผ่านมานาน",roman:"thîi-phàan-maa-naan"},{th:"อยากจะ",roman:"yàak-jà"},{th:"ย้อน",roman:"yɔ́ɔn"},{th:"ให้",roman:"hâi"},{th:"เธอ",roman:"thoe"},{th:"กลับมา",roman:"klàp-maa"},{th:"กับมาหา",roman:"kàp-maa-hǎa"},{th:"คน",roman:"khon"}]},
-   {id:12,startTime:102.0,endTime:109.0,translation:"像這樣的人，因為今天我沒有你，就活著吧",tokens:[{th:"ดัง",roman:"dang"},{th:"คนนี้",roman:"khon-níi"},{th:"เพราะ",roman:"phrɔ́"},{th:"วันนี้",roman:"wan-níi"},{th:"ฉันนั้น",roman:"chǎn-nán"},{th:"ไม่มีเธอ",roman:"mâi-mii-thoe"},{th:"มัน",roman:"man"},{th:"อยู่",roman:"yùu"},{th:"เว้ย",roman:"wóei"}]},
-   {id:13,startTime:109.0,endTime:118.0,translation:"撐不住了，撐不住了，這裡好可怕，我不想待在這裡",tokens:[{th:"อยู่ไม่ไหว",roman:"yùu-mâi-wǎi"},{th:"อยู่ไม่ไหว",roman:"yùu-mâi-wǎi"},{th:"เฮ้ย",roman:"hə̂əi"},{th:"อยู่ไม่ไหว",roman:"yùu-mâi-wǎi"},{th:"บ้านนี้",roman:"bâan-níi"},{th:"มันน่ากลัว",roman:"man-nâa-klua"},{th:"กลัวๆ",roman:"klua-klua"},{th:"อัยกูไม่อยาก",roman:"ai-kuu-mâi-yàak"},{th:"อยู่",roman:"yùu"},{th:"กูไม่อยากอยู่",roman:"kuu-mâi-yàak-yùu"},{th:"กูไม่อยากอยู่ที่",roman:"kuu-mâi-yàak-yùu-thîi"}]},
-   {id:14,startTime:118.0,endTime:126.0,translation:"這裡是哪裡，那裡是愛嗎？觀眾們、先生們，快來加油吧",tokens:[{th:"นี่ที่ไหน",roman:"nîi-thîi-nǎi"},{th:"ที่นั่นที่รักหรือเปล่า",roman:"thîi-nân-thîi-rák-rǔue-plào"},{th:"จ๊ะจุ๊บๆ",roman:"já-júp-júp"},{th:"คุณผู้ชม",roman:"khun-phûu-chom"},{th:"คุณชิคุณคัคครับ",roman:"khun-chí-khun-khák-khráp"},{th:"เชียร์",roman:"chia"},{th:"มา",roman:"maa"}]},
-   {id:15,startTime:126.0,endTime:134.0,translation:"好了，先生，我不知道、我不知道、我不知道",tokens:[{th:"แล้วครับ",roman:"láew-khráp"},{th:"คุณชิครับ",roman:"khun-chí-khráp"},{th:"ผมไม่รู้",roman:"phǒm-mâi-rúu"},{th:"ผมไม่รู้",roman:"phǒm-mâi-rúu"},{th:"ผมไม่รู้",roman:"phǒm-mâi-rúu"},{th:"ผมไม่รู้",roman:"phǒm-mâi-rúu"}]},
-   {id:16,startTime:134.0,endTime:139.0,translation:"說你有別人了",tokens:[{th:"ว่า",roman:"wâa"},{th:"เธอ",roman:"thoe"},{th:"มี",roman:"mii"},{th:"เขา",roman:"khǎo"}]},
-   {id:17,startTime:139.0,endTime:150.0,translation:"也知道我們的事，大概再也回不去了",tokens:[{th:"ก็",roman:"gɔ̂ɔ"},{th:"รู้",roman:"rúu"},{th:"ว่า",roman:"wâa"},{th:"เรื่อง",roman:"rûang"},{th:"ของ",roman:"khɔ̌ɔng"},{th:"เรา",roman:"rao"},{th:"มัน",roman:"man"},{th:"คง",roman:"khong"},{th:"กลับ",roman:"klàp"},{th:"มา",roman:"maa"},{th:"ไม่ได้",roman:"mâi-dâai"}]},
-   {id:18,startTime:150.0,endTime:157.0,translation:"在沒有你的日子裡，世界似乎變得空蕩寂寞，在寂寞的夜晚",tokens:[{th:"ใน",roman:"nai"},{th:"วันที่ไม่มีเธอ",roman:"wan-thîi-mâi-mii-thoe"},{th:"โลกซงดูวางป๋า",roman:"lôok-song-duu-waang-bpǎa"},{th:"ในคืนที่มันเหงียบ",roman:"nai-khuen-thîi-man-ngìap"}]},
-   {id:19,startTime:157.0,endTime:166.0,translation:"孤單時我也還是想著你，也不知道為什麼要回想起那些事",tokens:[{th:"เหงา",roman:"ngǎo"},{th:"ฉันก็คิดถึงเธอ",roman:"chǎn-gɔ̂ɔ-khít-thǔeng-thoe"},{th:"ก็ไม่",roman:"gɔ̂ɔ-mâi"},{th:"รู้ทำไม",roman:"rúu-tham-mai"},{th:"ต้องคืน",roman:"tɔ̂ng-khuen"},{th:"ทั้งที่เขาไปมี",roman:"tháng-thîi-khǎo-pai-mii"}]},
-   {id:20,startTime:166.0,endTime:173.0,translation:"生命不換心，我應該要能忘記了，但時間流逝……",tokens:[{th:"ชีวิต",roman:"chii-wít"},{th:"ไม่แลกใจ",roman:"mâi-lâek-jai"},{th:"ฉันควรซังได้แล้ว",roman:"chǎn-khuan-sang-dâai-láew"},{th:"แต่วันเวลาผ่าน",roman:"tàe-wan-wee-laa-phàan"}]},
-   {id:21,startTime:173.0,endTime:179.0,translation:"經過了多久，卻總是想起過去的那些日子",tokens:[{th:"ไปนานเท่าไหร่",roman:"pai-naan-thâo-rài"},{th:"จับก็นึกถึง",roman:"jàp-gɔ̂ɔ-núek-thǔeng"},{th:"วันดีๆที่",roman:"wan-dii-dii-thîi"}]},
-   {id:22,startTime:179.0,endTime:187.0,translation:"經歷了許多事，希望能讓時光倒流，讓你回到原本的那個人身邊",tokens:[{th:"ผ่านมามากมาย",roman:"phàan-maa-mâak-maai"},{th:"อยากจะย้อนให้",roman:"yàak-jà-yɔ́ɔn-hâi"},{th:"เธอกลับมากับมาหา",roman:"thoe-klàp-maa-kàp-maa-hǎa"},{th:"คนเดิมคน",roman:"khon-doem-khon"}]},
-   {id:23,startTime:187.0,endTime:194.0,translation:"這段旋律裡，因為今天我沒有你，就這樣活著吧",tokens:[{th:"นี้เพราะวันนี้",roman:"níi-phrɔ́-wan-níi"},{th:"ฉันนั้นไม่มีเธอมัน",roman:"chǎn-nán-mâi-mii-thoe-man"},{th:"อยู่",roman:"yùu"}]},
-   {id:24,startTime:194.0,endTime:201.0,translation:"我不想待著，我不想待著……（自動字幕辨識略帶雜訊）",tokens:[{th:"กูไม่อยากอยู่",roman:"kuu-mâi-yàak-yùu"},{th:"กูไม่อยากอยู่",roman:"kuu-mâi-yàak-yùu"},{th:"กูไม่อยากอยู่ไม่อยากอยู่",roman:"kuu-mâi-yàak-yùu-mâi-yàak-yùu"},{th:"กูไม่",roman:"kuu-mâi"},{th:"อยากยุ",roman:"yàak-yú"},{th:"กูไม่",roman:"kuu-mâi"}]},
-   {id:25,startTime:201.0,endTime:206.0,translation:"不想混在一起，不想待在這裡……（自動字幕辨識略帶雜訊）",tokens:[{th:"อยากแยะ",roman:"yàak-yáe"},{th:"กูไม่อยากแยะ",roman:"kuu-mâi-yàak-yáe"},{th:"อยู่กูแมะยะ",roman:"yùu-kuu-máe-yá"}]}
-  ]
- }
+  {
+    "id": "MeEqOOH-2eE",
+    "label": "範例一 · Wine I hate you?",
+    "url": "https://youtu.be/MeEqOOH-2eE?si=yjix77Z3c1Civ5tn",
+    "lyrics": [
+      {
+        "id": 1,
+        "startTime": 17.0,
+        "endTime": 26.0,
+        "translation": "親吻你的櫻桃紅唇，像品酒般輕啜我，說著「請討厭我吧」，越是禁止就越是…",
+        "tokens": [
+          {
+            "th": "Kiss your cherry lips",
+            "roman": "Kiss your cherry lips"
+          },
+          {
+            "th": "Come sip me like a wine",
+            "roman": "Come sip me like a wine"
+          },
+          {
+            "th": "พูด",
+            "roman": "phûut"
+          },
+          {
+            "th": "ว่า",
+            "roman": "wâa"
+          },
+          {
+            "th": "Hate me please",
+            "roman": "Hate me please"
+          },
+          {
+            "th": "ยิ่ง",
+            "roman": "yîng"
+          },
+          {
+            "th": "ห้าม",
+            "roman": "hâam"
+          },
+          {
+            "th": "เท่าไหร่",
+            "roman": "thâo-rài"
+          },
+          {
+            "th": "ยิ่ง",
+            "roman": "yîng"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "startTime": 26.0,
+        "endTime": 30.0,
+        "translation": "越想再靠近一點，Wine I hate you?",
+        "tokens": [
+          {
+            "th": "อยาก",
+            "roman": "yàak"
+          },
+          {
+            "th": "เข้าใกล้ๆ",
+            "roman": "khâo-klâi-klâi"
+          },
+          {
+            "th": "อีก",
+            "roman": "ìik"
+          },
+          {
+            "th": "Wine I hate you?",
+            "roman": "Wine I hate you?"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "startTime": 30.0,
+        "endTime": 38.0,
+        "translation": "親吻你的櫻桃紅唇，你究竟討厭我哪一點，我甚至都不知道",
+        "tokens": [
+          {
+            "th": "Kiss your cherry lips",
+            "roman": "Kiss your cherry lips"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "เกลียด",
+            "roman": "klìat"
+          },
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "ตรงไหน",
+            "roman": "trong-nǎi"
+          },
+          {
+            "th": "I don't even know",
+            "roman": "I don't even know"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "startTime": 38.0,
+        "endTime": 47.0,
+        "translation": "但你越是推開，我就越想把你拉近；嘴上說著別靠近，但你卻從未離開",
+        "tokens": [
+          {
+            "th": "แต่",
+            "roman": "tàe"
+          },
+          {
+            "th": "ยิ่ง",
+            "roman": "yîng"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "ผลักไส",
+            "roman": "phlàk-sǎi"
+          },
+          {
+            "th": "I wanna pull you close",
+            "roman": "I wanna pull you close"
+          },
+          {
+            "th": "บอก",
+            "roman": "bɔ̀ɔk"
+          },
+          {
+            "th": "ว่า",
+            "roman": "wâa"
+          },
+          {
+            "th": "อย่า",
+            "roman": "yàa"
+          },
+          {
+            "th": "มา",
+            "roman": "maa"
+          },
+          {
+            "th": "ใกล้",
+            "roman": "klâi"
+          },
+          {
+            "th": "แต่",
+            "roman": "tàe"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "ไม่เคย",
+            "roman": "mâi-khoei"
+          },
+          {
+            "th": "go",
+            "roman": "go"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "startTime": 47.0,
+        "endTime": 55.0,
+        "translation": "你的眼神已經出賣了你，你早就知道，畢竟我們彼此不合",
+        "tokens": [
+          {
+            "th": "สายตา",
+            "roman": "sǎai-taa"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "มัน",
+            "roman": "man"
+          },
+          {
+            "th": "ฟ้อง",
+            "roman": "fɔ́ɔng"
+          },
+          {
+            "th": "you already know",
+            "roman": "you already know"
+          },
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "เรา",
+            "roman": "rao"
+          },
+          {
+            "th": "ไม่",
+            "roman": "mâi"
+          },
+          {
+            "th": "ชอบ",
+            "roman": "chɔ̂ɔp"
+          },
+          {
+            "th": "กัน",
+            "roman": "kan"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "startTime": 55.0,
+        "endTime": 63.0,
+        "translation": "那就盡情享受吧，因為我討厭你，只展現給我看就好",
+        "tokens": [
+          {
+            "th": "Then let's just have fun",
+            "roman": "Then let's just have fun"
+          },
+          {
+            "th": "Cuz I hate you",
+            "roman": "Cuz I hate you"
+          },
+          {
+            "th": "โชว์",
+            "roman": "choo"
+          },
+          {
+            "th": "แค่",
+            "roman": "khâe"
+          },
+          {
+            "th": "ให้",
+            "roman": "hâi"
+          },
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "ดู",
+            "roman": "duu"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "startTime": 63.0,
+        "endTime": 71.0,
+        "translation": "不需要讓任何人知道，互相利用的冤家，親吻你的櫻桃紅唇",
+        "tokens": [
+          {
+            "th": "ไม่",
+            "roman": "mâi"
+          },
+          {
+            "th": "ต้อง",
+            "roman": "tɔ̂ng"
+          },
+          {
+            "th": "ให้",
+            "roman": "hâi"
+          },
+          {
+            "th": "ใคร",
+            "roman": "khrai"
+          },
+          {
+            "th": "รู้",
+            "roman": "rúu"
+          },
+          {
+            "th": "Enemies with benefits",
+            "roman": "Enemies with benefits"
+          },
+          {
+            "th": "Kiss your cherry lips",
+            "roman": "Kiss your cherry lips"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "startTime": 71.0,
+        "endTime": 81.0,
+        "translation": "像品酒般輕啜我，說著「請討厭我吧」，越是禁止就越想再靠近一點，Wine I hate you?",
+        "tokens": [
+          {
+            "th": "Come sip me like a wine",
+            "roman": "Come sip me like a wine"
+          },
+          {
+            "th": "พูด",
+            "roman": "phûut"
+          },
+          {
+            "th": "ว่า",
+            "roman": "wâa"
+          },
+          {
+            "th": "Hate me please",
+            "roman": "Hate me please"
+          },
+          {
+            "th": "ยิ่ง",
+            "roman": "yîng"
+          },
+          {
+            "th": "ห้าม",
+            "roman": "hâam"
+          },
+          {
+            "th": "เท่าไหร่",
+            "roman": "thâo-rài"
+          },
+          {
+            "th": "ยิ่ง",
+            "roman": "yîng"
+          },
+          {
+            "th": "อยาก",
+            "roman": "yàak"
+          },
+          {
+            "th": "เข้าใกล้ๆ",
+            "roman": "khâo-klâi-klâi"
+          },
+          {
+            "th": "อีก",
+            "roman": "ìik"
+          },
+          {
+            "th": "Wine I hate you?",
+            "roman": "Wine I hate you?"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "startTime": 81.0,
+        "endTime": 86.0,
+        "translation": "親吻你的櫻桃紅唇",
+        "tokens": [
+          {
+            "th": "Kiss your cherry lips",
+            "roman": "Kiss your cherry lips"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "startTime": 104.0,
+        "endTime": 112.0,
+        "translation": "你翻了個白眼卻還是沒走，裝作若無其事卻依然回覆",
+        "tokens": [
+          {
+            "th": "You roll your eyes",
+            "roman": "You roll your eyes"
+          },
+          {
+            "th": "แต่",
+            "roman": "tàe"
+          },
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "ยัง",
+            "roman": "yang"
+          },
+          {
+            "th": "ไม่",
+            "roman": "mâi"
+          },
+          {
+            "th": "ไป",
+            "roman": "pai"
+          },
+          {
+            "th": "ไหน",
+            "roman": "nǎi"
+          },
+          {
+            "th": "Act like you're fine",
+            "roman": "Act like you're fine"
+          },
+          {
+            "th": "แต่",
+            "roman": "tàe"
+          },
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "ยัง",
+            "roman": "yang"
+          },
+          {
+            "th": "reply",
+            "roman": "reply"
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "startTime": 112.0,
+        "endTime": 121.0,
+        "translation": "我們說好這是最後一次，但每晚卻還是在一起，最終並肩而眠",
+        "tokens": [
+          {
+            "th": "We say",
+            "roman": "We say"
+          },
+          {
+            "th": "ครั้ง",
+            "roman": "khráng"
+          },
+          {
+            "th": "สุดท้าย",
+            "roman": "sùt-tháai"
+          },
+          {
+            "th": "แต่",
+            "roman": "tàe"
+          },
+          {
+            "th": "อยู่",
+            "roman": "yùu"
+          },
+          {
+            "th": "ด้วยกัน",
+            "roman": "dûai-kan"
+          },
+          {
+            "th": "every night end up side by side",
+            "roman": "every night end up side by side"
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "startTime": 121.0,
+        "endTime": 130.0,
+        "translation": "畢竟我們彼此不合，那就盡情享受吧，因為我討厭你",
+        "tokens": [
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "เรา",
+            "roman": "rao"
+          },
+          {
+            "th": "ไม่",
+            "roman": "mâi"
+          },
+          {
+            "th": "ชอบ",
+            "roman": "chɔ̂ɔp"
+          },
+          {
+            "th": "กัน",
+            "roman": "kan"
+          },
+          {
+            "th": "Then let's just have fun",
+            "roman": "Then let's just have fun"
+          },
+          {
+            "th": "Cuz I hate you",
+            "roman": "Cuz I hate you"
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "startTime": 130.0,
+        "endTime": 137.0,
+        "translation": "只展現給我看就好，不需要讓任何人知道，互相利用的冤家",
+        "tokens": [
+          {
+            "th": "โชว์",
+            "roman": "choo"
+          },
+          {
+            "th": "แค่",
+            "roman": "khâe"
+          },
+          {
+            "th": "ให้",
+            "roman": "hâi"
+          },
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "ดู",
+            "roman": "duu"
+          },
+          {
+            "th": "ไม่",
+            "roman": "mâi"
+          },
+          {
+            "th": "ต้อง",
+            "roman": "tɔ̂ng"
+          },
+          {
+            "th": "ให้",
+            "roman": "hâi"
+          },
+          {
+            "th": "ใคร",
+            "roman": "khrai"
+          },
+          {
+            "th": "รู้",
+            "roman": "rúu"
+          },
+          {
+            "th": "Enemies with benefits",
+            "roman": "Enemies with benefits"
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "startTime": 137.0,
+        "endTime": 146.0,
+        "translation": "親吻你的櫻桃紅唇，像品酒般輕啜我，說著「請討厭我吧」，越是禁止就越是…",
+        "tokens": [
+          {
+            "th": "Kiss your cherry lips",
+            "roman": "Kiss your cherry lips"
+          },
+          {
+            "th": "Come sip me like a wine",
+            "roman": "Come sip me like a wine"
+          },
+          {
+            "th": "พูด",
+            "roman": "phûut"
+          },
+          {
+            "th": "ว่า",
+            "roman": "wâa"
+          },
+          {
+            "th": "Hate me please",
+            "roman": "Hate me please"
+          },
+          {
+            "th": "ยิ่ง",
+            "roman": "yîng"
+          },
+          {
+            "th": "ห้าม",
+            "roman": "hâam"
+          },
+          {
+            "th": "เท่าไหร่",
+            "roman": "thâo-rài"
+          },
+          {
+            "th": "ยิ่ง",
+            "roman": "yîng"
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "startTime": 146.0,
+        "endTime": 150.0,
+        "translation": "越想再靠近一點，Wine I hate you?",
+        "tokens": [
+          {
+            "th": "อยาก",
+            "roman": "yàak"
+          },
+          {
+            "th": "เข้าใกล้ๆ",
+            "roman": "khâo-klâi-klâi"
+          },
+          {
+            "th": "อีก",
+            "roman": "ìik"
+          },
+          {
+            "th": "Wine I hate you?",
+            "roman": "Wine I hate you?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eLqZLkxMy-Y",
+    "label": "範例二 · ย้ำย้ำ",
+    "url": "https://youtu.be/eLqZLkxMy-Y?si=mkigOk5PlKtOrIKM",
+    "lyrics": [
+      {
+        "id": 1,
+        "startTime": 4.0,
+        "endTime": 13.0,
+        "translation": "自從你離開我之後，從那時起我的心就變得脆弱",
+        "tokens": [
+          {
+            "th": "ตั้งแต่",
+            "roman": "tâng-tàe"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "เดิน",
+            "roman": "doen"
+          },
+          {
+            "th": "ออกจาก",
+            "roman": "ɔ̀ɔk-jàak"
+          },
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "ไป",
+            "roman": "pai"
+          },
+          {
+            "th": "ตั้งแต่",
+            "roman": "tâng-tàe"
+          },
+          {
+            "th": "นั้น",
+            "roman": "nán"
+          },
+          {
+            "th": "หัว",
+            "roman": "hǔa"
+          },
+          {
+            "th": "ใจ",
+            "roman": "jai"
+          },
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "อ่อน",
+            "roman": "ɔ̀ɔn"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "startTime": 13.0,
+        "endTime": 20.0,
+        "translation": "然後一天又一天、一晚又一晚地過去",
+        "tokens": [
+          {
+            "th": "แล้ว",
+            "roman": "láew"
+          },
+          {
+            "th": "ผ่าน",
+            "roman": "phàan"
+          },
+          {
+            "th": "มา",
+            "roman": "maa"
+          },
+          {
+            "th": "ผ่าน",
+            "roman": "phàan"
+          },
+          {
+            "th": "ไป",
+            "roman": "pai"
+          },
+          {
+            "th": "กี่",
+            "roman": "gìi"
+          },
+          {
+            "th": "วัน",
+            "roman": "wan"
+          },
+          {
+            "th": "กี่",
+            "roman": "gìi"
+          },
+          {
+            "th": "คืน",
+            "roman": "khuen"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "startTime": 20.0,
+        "endTime": 28.0,
+        "translation": "還是跟以前一樣，依然想著那些過去的事",
+        "tokens": [
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "เหมือน",
+            "roman": "mǔan"
+          },
+          {
+            "th": "เดิม",
+            "roman": "doem"
+          },
+          {
+            "th": "ยัง",
+            "roman": "yang"
+          },
+          {
+            "th": "คิดถึง",
+            "roman": "khít-thǔeng"
+          },
+          {
+            "th": "เรื่องราว",
+            "roman": "rûang-raao"
+          },
+          {
+            "th": "เดิมๆ",
+            "roman": "doem-doem"
+          },
+          {
+            "th": "ที่",
+            "roman": "thîi"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "startTime": 28.0,
+        "endTime": 36.0,
+        "translation": "無論走到哪裡、去到多遠，都有你的身影在那個地方",
+        "tokens": [
+          {
+            "th": "พ้น",
+            "roman": "phón"
+          },
+          {
+            "th": "พา",
+            "roman": "phaa"
+          },
+          {
+            "th": "ไป",
+            "roman": "pai"
+          },
+          {
+            "th": "ถึง",
+            "roman": "thǔeng"
+          },
+          {
+            "th": "ไหน",
+            "roman": "nǎi"
+          },
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "มี",
+            "roman": "mii"
+          },
+          {
+            "th": "ภาพ",
+            "roman": "phâap"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "อยู่",
+            "roman": "yùu"
+          },
+          {
+            "th": "ตรง",
+            "roman": "trong"
+          },
+          {
+            "th": "นั้น",
+            "roman": "nán"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "startTime": 36.0,
+        "endTime": 45.0,
+        "translation": "那個我和你曾經一起坐著的地方，在不久前的那一天",
+        "tokens": [
+          {
+            "th": "ตรง",
+            "roman": "trong"
+          },
+          {
+            "th": "ที่",
+            "roman": "thîi"
+          },
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "และ",
+            "roman": "láe"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "เคย",
+            "roman": "khoei"
+          },
+          {
+            "th": "นั่ง",
+            "roman": "nâng"
+          },
+          {
+            "th": "ด้วยกัน",
+            "roman": "dûai-kan"
+          },
+          {
+            "th": "เมื่อ",
+            "roman": "mûa"
+          },
+          {
+            "th": "วันก่อน",
+            "roman": "wan-gɔ̀ɔn"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "startTime": 45.0,
+        "endTime": 53.0,
+        "translation": "知道，也明白，說你有別人了",
+        "tokens": [
+          {
+            "th": "รู้",
+            "roman": "rúu"
+          },
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "รู้",
+            "roman": "rúu"
+          },
+          {
+            "th": "ว่า",
+            "roman": "wâa"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "มี",
+            "roman": "mii"
+          },
+          {
+            "th": "เขา",
+            "roman": "khǎo"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "startTime": 53.0,
+        "endTime": 64.0,
+        "translation": "也知道我們的事，大概再也回不去了",
+        "tokens": [
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "รู้",
+            "roman": "rúu"
+          },
+          {
+            "th": "ว่า",
+            "roman": "wâa"
+          },
+          {
+            "th": "เรื่อง",
+            "roman": "rûang"
+          },
+          {
+            "th": "ของ",
+            "roman": "khɔ̌ɔng"
+          },
+          {
+            "th": "เรา",
+            "roman": "rao"
+          },
+          {
+            "th": "มัน",
+            "roman": "man"
+          },
+          {
+            "th": "คง",
+            "roman": "khong"
+          },
+          {
+            "th": "กลับ",
+            "roman": "klàp"
+          },
+          {
+            "th": "มา",
+            "roman": "maa"
+          },
+          {
+            "th": "ไม่",
+            "roman": "mâi"
+          },
+          {
+            "th": "ได้",
+            "roman": "dâai"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "startTime": 64.0,
+        "endTime": 70.0,
+        "translation": "在沒有你的日子裡，試著看看……（自動字幕辨識略帶雜訊）",
+        "tokens": [
+          {
+            "th": "ใน",
+            "roman": "nai"
+          },
+          {
+            "th": "วันที่",
+            "roman": "wan-thîi"
+          },
+          {
+            "th": "ไม่มี",
+            "roman": "mâi-mii"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "ลอง",
+            "roman": "lɔɔng"
+          },
+          {
+            "th": "ขันดู",
+            "roman": "khǎn-duu"
+          },
+          {
+            "th": "วางป๊าใน",
+            "roman": "waang-bpáa-nai"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "startTime": 70.0,
+        "endTime": 80.0,
+        "translation": "在寂寞孤單的夜晚，我也還是想著你，也不明白為什麼要回想起那些事",
+        "tokens": [
+          {
+            "th": "คืน",
+            "roman": "khuen"
+          },
+          {
+            "th": "ที่",
+            "roman": "thîi"
+          },
+          {
+            "th": "มัน",
+            "roman": "man"
+          },
+          {
+            "th": "เหงียบเหงา",
+            "roman": "ngìap-ngǎo"
+          },
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "คืนถึง",
+            "roman": "khuen-thǔeng"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "ไม่รู้",
+            "roman": "mâi-rúu"
+          },
+          {
+            "th": "ทำไม",
+            "roman": "tham-mai"
+          },
+          {
+            "th": "ต้อง",
+            "roman": "tɔ̂ng"
+          },
+          {
+            "th": "คืน",
+            "roman": "khuen"
+          },
+          {
+            "th": "ทั้งที่",
+            "roman": "tháng-thîi"
+          },
+          {
+            "th": "เขา",
+            "roman": "khǎo"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "startTime": 80.0,
+        "endTime": 82.0,
+        "translation": "沒有生命、沒有心，我應該要能堅強起來了，但時間過了多久……",
+        "tokens": [
+          {
+            "th": "ไม่มีชีวิต",
+            "roman": "mâi-mii-chii-wít"
+          },
+          {
+            "th": "ไม่ใจ",
+            "roman": "mâi-jai"
+          },
+          {
+            "th": "ฉันควร",
+            "roman": "chǎn-khuan"
+          },
+          {
+            "th": "เข้มแข็ง",
+            "roman": "khêm-khǎeng"
+          },
+          {
+            "th": "ได้แล้ว",
+            "roman": "dâai-láew"
+          },
+          {
+            "th": "แต่วันเวลา",
+            "roman": "tàe-wan-wee-laa"
+          },
+          {
+            "th": "ไปนานเท่าไหร่",
+            "roman": "pai-naan-thâo-rài"
+          },
+          {
+            "th": "จอ",
+            "roman": "jɔɔ"
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "startTime": 82.0,
+        "endTime": 102.0,
+        "translation": "想起過去的日子，希望能讓時光倒流，讓你回到我身邊",
+        "tokens": [
+          {
+            "th": "นึกถึง",
+            "roman": "núek-thǔeng"
+          },
+          {
+            "th": "วันดีๆ",
+            "roman": "wan-dii-dii"
+          },
+          {
+            "th": "ที่ผ่านมานาน",
+            "roman": "thîi-phàan-maa-naan"
+          },
+          {
+            "th": "อยากจะ",
+            "roman": "yàak-jà"
+          },
+          {
+            "th": "ย้อน",
+            "roman": "yɔ́ɔn"
+          },
+          {
+            "th": "ให้",
+            "roman": "hâi"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "กลับมา",
+            "roman": "klàp-maa"
+          },
+          {
+            "th": "กับมาหา",
+            "roman": "kàp-maa-hǎa"
+          },
+          {
+            "th": "คน",
+            "roman": "khon"
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "startTime": 102.0,
+        "endTime": 109.0,
+        "translation": "像這樣的人，因為今天我沒有你，就活著吧",
+        "tokens": [
+          {
+            "th": "ดัง",
+            "roman": "dang"
+          },
+          {
+            "th": "คนนี้",
+            "roman": "khon-níi"
+          },
+          {
+            "th": "เพราะ",
+            "roman": "phrɔ́"
+          },
+          {
+            "th": "วันนี้",
+            "roman": "wan-níi"
+          },
+          {
+            "th": "ฉันนั้น",
+            "roman": "chǎn-nán"
+          },
+          {
+            "th": "ไม่มีเธอ",
+            "roman": "mâi-mii-thoe"
+          },
+          {
+            "th": "มัน",
+            "roman": "man"
+          },
+          {
+            "th": "อยู่",
+            "roman": "yùu"
+          },
+          {
+            "th": "เว้ย",
+            "roman": "wóei"
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "startTime": 109.0,
+        "endTime": 118.0,
+        "translation": "撐不住了，撐不住了，這裡好可怕，我不想待在這裡",
+        "tokens": [
+          {
+            "th": "อยู่ไม่ไหว",
+            "roman": "yùu-mâi-wǎi"
+          },
+          {
+            "th": "อยู่ไม่ไหว",
+            "roman": "yùu-mâi-wǎi"
+          },
+          {
+            "th": "เฮ้ย",
+            "roman": "hə̂əi"
+          },
+          {
+            "th": "อยู่ไม่ไหว",
+            "roman": "yùu-mâi-wǎi"
+          },
+          {
+            "th": "บ้านนี้",
+            "roman": "bâan-níi"
+          },
+          {
+            "th": "มันน่ากลัว",
+            "roman": "man-nâa-klua"
+          },
+          {
+            "th": "กลัวๆ",
+            "roman": "klua-klua"
+          },
+          {
+            "th": "อัยกูไม่อยาก",
+            "roman": "ai-kuu-mâi-yàak"
+          },
+          {
+            "th": "อยู่",
+            "roman": "yùu"
+          },
+          {
+            "th": "กูไม่อยากอยู่",
+            "roman": "kuu-mâi-yàak-yùu"
+          },
+          {
+            "th": "กูไม่อยากอยู่ที่",
+            "roman": "kuu-mâi-yàak-yùu-thîi"
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "startTime": 118.0,
+        "endTime": 126.0,
+        "translation": "這裡是哪裡，那裡是愛嗎？觀眾們、先生們，快來加油吧",
+        "tokens": [
+          {
+            "th": "นี่ที่ไหน",
+            "roman": "nîi-thîi-nǎi"
+          },
+          {
+            "th": "ที่นั่นที่รักหรือเปล่า",
+            "roman": "thîi-nân-thîi-rák-rǔue-plào"
+          },
+          {
+            "th": "จ๊ะจุ๊บๆ",
+            "roman": "já-júp-júp"
+          },
+          {
+            "th": "คุณผู้ชม",
+            "roman": "khun-phûu-chom"
+          },
+          {
+            "th": "คุณชิคุณคัคครับ",
+            "roman": "khun-chí-khun-khák-khráp"
+          },
+          {
+            "th": "เชียร์",
+            "roman": "chia"
+          },
+          {
+            "th": "มา",
+            "roman": "maa"
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "startTime": 126.0,
+        "endTime": 134.0,
+        "translation": "好了，先生，我不知道、我不知道、我不知道",
+        "tokens": [
+          {
+            "th": "แล้วครับ",
+            "roman": "láew-khráp"
+          },
+          {
+            "th": "คุณชิครับ",
+            "roman": "khun-chí-khráp"
+          },
+          {
+            "th": "ผมไม่รู้",
+            "roman": "phǒm-mâi-rúu"
+          },
+          {
+            "th": "ผมไม่รู้",
+            "roman": "phǒm-mâi-rúu"
+          },
+          {
+            "th": "ผมไม่รู้",
+            "roman": "phǒm-mâi-rúu"
+          },
+          {
+            "th": "ผมไม่รู้",
+            "roman": "phǒm-mâi-rúu"
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "startTime": 134.0,
+        "endTime": 139.0,
+        "translation": "說你有別人了",
+        "tokens": [
+          {
+            "th": "ว่า",
+            "roman": "wâa"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "มี",
+            "roman": "mii"
+          },
+          {
+            "th": "เขา",
+            "roman": "khǎo"
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "startTime": 139.0,
+        "endTime": 150.0,
+        "translation": "也知道我們的事，大概再也回不去了",
+        "tokens": [
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "รู้",
+            "roman": "rúu"
+          },
+          {
+            "th": "ว่า",
+            "roman": "wâa"
+          },
+          {
+            "th": "เรื่อง",
+            "roman": "rûang"
+          },
+          {
+            "th": "ของ",
+            "roman": "khɔ̌ɔng"
+          },
+          {
+            "th": "เรา",
+            "roman": "rao"
+          },
+          {
+            "th": "มัน",
+            "roman": "man"
+          },
+          {
+            "th": "คง",
+            "roman": "khong"
+          },
+          {
+            "th": "กลับ",
+            "roman": "klàp"
+          },
+          {
+            "th": "มา",
+            "roman": "maa"
+          },
+          {
+            "th": "ไม่ได้",
+            "roman": "mâi-dâai"
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "startTime": 150.0,
+        "endTime": 157.0,
+        "translation": "在沒有你的日子裡，世界似乎變得空蕩寂寞，在寂寞的夜晚",
+        "tokens": [
+          {
+            "th": "ใน",
+            "roman": "nai"
+          },
+          {
+            "th": "วันที่ไม่มีเธอ",
+            "roman": "wan-thîi-mâi-mii-thoe"
+          },
+          {
+            "th": "โลกซงดูวางป๋า",
+            "roman": "lôok-song-duu-waang-bpǎa"
+          },
+          {
+            "th": "ในคืนที่มันเหงียบ",
+            "roman": "nai-khuen-thîi-man-ngìap"
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "startTime": 157.0,
+        "endTime": 166.0,
+        "translation": "孤單時我也還是想著你，也不知道為什麼要回想起那些事",
+        "tokens": [
+          {
+            "th": "เหงา",
+            "roman": "ngǎo"
+          },
+          {
+            "th": "ฉันก็คิดถึงเธอ",
+            "roman": "chǎn-gɔ̂ɔ-khít-thǔeng-thoe"
+          },
+          {
+            "th": "ก็ไม่",
+            "roman": "gɔ̂ɔ-mâi"
+          },
+          {
+            "th": "รู้ทำไม",
+            "roman": "rúu-tham-mai"
+          },
+          {
+            "th": "ต้องคืน",
+            "roman": "tɔ̂ng-khuen"
+          },
+          {
+            "th": "ทั้งที่เขาไปมี",
+            "roman": "tháng-thîi-khǎo-pai-mii"
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "startTime": 166.0,
+        "endTime": 173.0,
+        "translation": "生命不換心，我應該要能忘記了，但時間流逝……",
+        "tokens": [
+          {
+            "th": "ชีวิต",
+            "roman": "chii-wít"
+          },
+          {
+            "th": "ไม่แลกใจ",
+            "roman": "mâi-lâek-jai"
+          },
+          {
+            "th": "ฉันควรซังได้แล้ว",
+            "roman": "chǎn-khuan-sang-dâai-láew"
+          },
+          {
+            "th": "แต่วันเวลาผ่าน",
+            "roman": "tàe-wan-wee-laa-phàan"
+          }
+        ]
+      },
+      {
+        "id": 21,
+        "startTime": 173.0,
+        "endTime": 179.0,
+        "translation": "經過了多久，卻總是想起過去的那些日子",
+        "tokens": [
+          {
+            "th": "ไปนานเท่าไหร่",
+            "roman": "pai-naan-thâo-rài"
+          },
+          {
+            "th": "จับก็นึกถึง",
+            "roman": "jàp-gɔ̂ɔ-núek-thǔeng"
+          },
+          {
+            "th": "วันดีๆที่",
+            "roman": "wan-dii-dii-thîi"
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "startTime": 179.0,
+        "endTime": 187.0,
+        "translation": "經歷了許多事，希望能讓時光倒流，讓你回到原本的那個人身邊",
+        "tokens": [
+          {
+            "th": "ผ่านมามากมาย",
+            "roman": "phàan-maa-mâak-maai"
+          },
+          {
+            "th": "อยากจะย้อนให้",
+            "roman": "yàak-jà-yɔ́ɔn-hâi"
+          },
+          {
+            "th": "เธอกลับมากับมาหา",
+            "roman": "thoe-klàp-maa-kàp-maa-hǎa"
+          },
+          {
+            "th": "คนเดิมคน",
+            "roman": "khon-doem-khon"
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "startTime": 187.0,
+        "endTime": 194.0,
+        "translation": "這段旋律裡，因為今天我沒有你，就這樣活著吧",
+        "tokens": [
+          {
+            "th": "นี้เพราะวันนี้",
+            "roman": "níi-phrɔ́-wan-níi"
+          },
+          {
+            "th": "ฉันนั้นไม่มีเธอมัน",
+            "roman": "chǎn-nán-mâi-mii-thoe-man"
+          },
+          {
+            "th": "อยู่",
+            "roman": "yùu"
+          }
+        ]
+      },
+      {
+        "id": 24,
+        "startTime": 194.0,
+        "endTime": 201.0,
+        "translation": "我不想待著，我不想待著……（自動字幕辨識略帶雜訊）",
+        "tokens": [
+          {
+            "th": "กูไม่อยากอยู่",
+            "roman": "kuu-mâi-yàak-yùu"
+          },
+          {
+            "th": "กูไม่อยากอยู่",
+            "roman": "kuu-mâi-yàak-yùu"
+          },
+          {
+            "th": "กูไม่อยากอยู่ไม่อยากอยู่",
+            "roman": "kuu-mâi-yàak-yùu-mâi-yàak-yùu"
+          },
+          {
+            "th": "กูไม่",
+            "roman": "kuu-mâi"
+          },
+          {
+            "th": "อยากยุ",
+            "roman": "yàak-yú"
+          },
+          {
+            "th": "กูไม่",
+            "roman": "kuu-mâi"
+          }
+        ]
+      },
+      {
+        "id": 25,
+        "startTime": 201.0,
+        "endTime": 206.0,
+        "translation": "不想混在一起，不想待在這裡……（自動字幕辨識略帶雜訊）",
+        "tokens": [
+          {
+            "th": "อยากแยะ",
+            "roman": "yàak-yáe"
+          },
+          {
+            "th": "กูไม่อยากแยะ",
+            "roman": "kuu-mâi-yàak-yáe"
+          },
+          {
+            "th": "อยู่กูแมะยะ",
+            "roman": "yùu-kuu-máe-yá"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "izdYe0gO1FU",
+    "label": "範例三 · ฉันยอมทิ้งทุกอย่าง",
+    "url": "https://youtu.be/izdYe0gO1FU?si=x3EiPnhfN79xZFLx",
+    "lyrics": [
+      {
+        "id": 1,
+        "startTime": 1.0,
+        "endTime": 6.0,
+        "translation": "我願意放棄一切",
+        "tokens": [
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "ยอม",
+            "roman": "yɔɔm"
+          },
+          {
+            "th": "ทิ้ง",
+            "roman": "thíng"
+          },
+          {
+            "th": "ทุกอย่าง",
+            "roman": "thúk-yàang"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "startTime": 6.0,
+        "endTime": 10.0,
+        "translation": "只為成為你喜歡的人",
+        "tokens": [
+          {
+            "th": "เพื่อจะ",
+            "roman": "phûea-jà"
+          },
+          {
+            "th": "เป็น",
+            "roman": "pen"
+          },
+          {
+            "th": "คน",
+            "roman": "khon"
+          },
+          {
+            "th": "ที่",
+            "roman": "thîi"
+          },
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "ชอบ",
+            "roman": "chɔ̂ɔp"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "startTime": 10.0,
+        "endTime": 14.0,
+        "translation": "我想要的也只不過是一個答案",
+        "tokens": [
+          {
+            "th": "ที่",
+            "roman": "thîi"
+          },
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "ต้องการ",
+            "roman": "tɔ̂ng-gaan"
+          },
+          {
+            "th": "ก็",
+            "roman": "gɔ̂ɔ"
+          },
+          {
+            "th": "เพียงแค่",
+            "roman": "phiiang-khâe"
+          },
+          {
+            "th": "คำตอบ",
+            "roman": "kham-tɔ̀ɔp"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "startTime": 14.0,
+        "endTime": 17.0,
+        "translation": "如果說我不是泰國人",
+        "tokens": [
+          {
+            "th": "ถ้า",
+            "roman": "thâa"
+          },
+          {
+            "th": "บอกว่า",
+            "roman": "bɔ̀ɔk-wâa"
+          },
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "ไม่ใช่",
+            "roman": "mâi-châi"
+          },
+          {
+            "th": "คนไทย",
+            "roman": "khon-thai"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "startTime": 17.0,
+        "endTime": 20.0,
+        "translation": "那我還有機會嗎？",
+        "tokens": [
+          {
+            "th": "แล้ว",
+            "roman": "láew"
+          },
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "ยังมี",
+            "roman": "yang-mii"
+          },
+          {
+            "th": "โอกาส",
+            "roman": "oo-kàat"
+          },
+          {
+            "th": "ไหม",
+            "roman": "mǎi"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "startTime": 20.0,
+        "endTime": 22.0,
+        "translation": "如果說出來聽不懂",
+        "tokens": [
+          {
+            "th": "ถ้า",
+            "roman": "thâa"
+          },
+          {
+            "th": "พูด",
+            "roman": "phûut"
+          },
+          {
+            "th": "มา",
+            "roman": "maa"
+          },
+          {
+            "th": "ไม่เข้าใจ",
+            "roman": "mâi-khâo-jai"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "startTime": 22.0,
+        "endTime": 24.0,
+        "translation": "我就去學泰文",
+        "tokens": [
+          {
+            "th": "ฉันจะ",
+            "roman": "chǎn-jà"
+          },
+          {
+            "th": "ไปเรียน",
+            "roman": "pai-riian"
+          },
+          {
+            "th": "ภาษาไทย",
+            "roman": "phaa-sǎa-thai"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "startTime": 24.0,
+        "endTime": 26.0,
+        "translation": "但這也太難了吧（口語粗話）",
+        "tokens": [
+          {
+            "th": "แต่มันก็",
+            "roman": "tàe-man-gɔ̂ɔ"
+          },
+          {
+            "th": "ยาก",
+            "roman": "yâak"
+          },
+          {
+            "th": "ชิบหาย",
+            "roman": "chíp-hǎai"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "startTime": 26.0,
+        "endTime": 28.0,
+        "translation": "可以給我一點時間嗎？",
+        "tokens": [
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "ขอ",
+            "roman": "khɔ̌ɔ"
+          },
+          {
+            "th": "เวลา",
+            "roman": "wee-laa"
+          },
+          {
+            "th": "หน่อย",
+            "roman": "nɔ̀i"
+          },
+          {
+            "th": "ได้ไหม",
+            "roman": "dâai-mǎi"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "startTime": 28.0,
+        "endTime": 30.0,
+        "translation": "等一下（口語縮寫 ด.ต.บ.）",
+        "tokens": [
+          {
+            "th": "ด.ต.บ.",
+            "roman": "dɔɔ-tɔɔ-bɔɔ"
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "startTime": 30.0,
+        "endTime": 31.0,
+        "translation": "你好，最近好嗎？",
+        "tokens": [
+          {
+            "th": "สวัสดี",
+            "roman": "sà-wàt-dii"
+          },
+          {
+            "th": "สบายดีไหม",
+            "roman": "sà-baai-dii-mǎi"
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "startTime": 31.0,
+        "endTime": 33.0,
+        "translation": "你喜歡中國男生嗎？",
+        "tokens": [
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "ชอบ",
+            "roman": "chɔ̂ɔp"
+          },
+          {
+            "th": "หนุ่มจีน",
+            "roman": "nùm-jiin"
+          },
+          {
+            "th": "หรือเปล่า",
+            "roman": "rǔue-plào"
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "startTime": 33.0,
+        "endTime": 35.0,
+        "translation": "你是真的喜歡我嗎？",
+        "tokens": [
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "ชอบ",
+            "roman": "chɔ̂ɔp"
+          },
+          {
+            "th": "me",
+            "roman": "me"
+          },
+          {
+            "th": "จริงหรือเปล่า",
+            "roman": "jing-rǔue-plào"
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "startTime": 35.0,
+        "endTime": 38.0,
+        "translation": "如果真的喜歡我，就該說「我愛你」而不是「你好」",
+        "tokens": [
+          {
+            "th": "ถ้า",
+            "roman": "thâa"
+          },
+          {
+            "th": "ชอบ",
+            "roman": "chɔ̂ɔp"
+          },
+          {
+            "th": "me",
+            "roman": "me"
+          },
+          {
+            "th": "จริง",
+            "roman": "jing"
+          },
+          {
+            "th": "ก็ต้อง",
+            "roman": "gɔ̂ɔ-tɔ̂ng"
+          },
+          {
+            "th": "พูด",
+            "roman": "phûut"
+          },
+          {
+            "th": "我爱你",
+            "roman": "wǒ ài nǐ"
+          },
+          {
+            "th": "ไม่ใช่",
+            "roman": "mâi-châi"
+          },
+          {
+            "th": "你好",
+            "roman": "nǐ hǎo"
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "startTime": 38.0,
+        "endTime": 41.0,
+        "translation": "你曾經去過中國嗎？",
+        "tokens": [
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "เคยไป",
+            "roman": "khoei-pai"
+          },
+          {
+            "th": "เมืองจีน",
+            "roman": "muuang-jiin"
+          },
+          {
+            "th": "หรือเปล่า",
+            "roman": "rǔue-plào"
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "startTime": 41.0,
+        "endTime": 44.0,
+        "translation": "還是要現在就跟我一起去？",
+        "tokens": [
+          {
+            "th": "หรือจะไป",
+            "roman": "rǔue-jà-pai"
+          },
+          {
+            "th": "กับฉัน",
+            "roman": "kàp-chǎn"
+          },
+          {
+            "th": "right now",
+            "roman": "right now"
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "startTime": 44.0,
+        "endTime": 46.0,
+        "translation": "去哈爾濱玩雪，再去青島看海",
+        "tokens": [
+          {
+            "th": "เล่นหิมะ",
+            "roman": "lên-hì-má"
+          },
+          {
+            "th": "ที่",
+            "roman": "thîi"
+          },
+          {
+            "th": "哈尔滨",
+            "roman": "Hā'ěrbīn"
+          },
+          {
+            "th": "แล้วไปดู",
+            "roman": "láew-pai-duu"
+          },
+          {
+            "th": "ทะเล",
+            "roman": "thá-lee"
+          },
+          {
+            "th": "ที่",
+            "roman": "thîi"
+          },
+          {
+            "th": "青岛",
+            "roman": "Qīngdǎo"
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "startTime": 46.0,
+        "endTime": 49.0,
+        "translation": "我有奇怪的口音",
+        "tokens": [
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "มี",
+            "roman": "mii"
+          },
+          {
+            "th": "สำเนียง",
+            "roman": "sǎm-nǐang"
+          },
+          {
+            "th": "แปลก",
+            "roman": "plàek"
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "startTime": 49.0,
+        "endTime": 51.0,
+        "translation": "有時候因此覺得難過",
+        "tokens": [
+          {
+            "th": "บางที",
+            "roman": "baang-thii"
+          },
+          {
+            "th": "ก็เลย",
+            "roman": "gɔ̂ɔ-loei"
+          },
+          {
+            "th": "feel sad",
+            "roman": "feel sad"
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "startTime": 51.0,
+        "endTime": 54.0,
+        "translation": "這不是第一次了",
+        "tokens": [
+          {
+            "th": "ไม่ได้เป็น",
+            "roman": "mâi-dâai-pen"
+          },
+          {
+            "th": "ครั้งแรก",
+            "roman": "khráng-râek"
+          }
+        ]
+      },
+      {
+        "id": 21,
+        "startTime": 54.0,
+        "endTime": 57.0,
+        "translation": "讓我變得好生氣",
+        "tokens": [
+          {
+            "th": "ที่ฉัน",
+            "roman": "thîi-chǎn"
+          },
+          {
+            "th": "get so mad",
+            "roman": "get so mad"
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "startTime": 57.0,
+        "endTime": 60.0,
+        "translation": "我哪裡說錯了，就會把它改好",
+        "tokens": [
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "พูดผิด",
+            "roman": "phûut-phìt"
+          },
+          {
+            "th": "ตรงไหน",
+            "roman": "trong-nǎi"
+          },
+          {
+            "th": "ก็จะ",
+            "roman": "gɔ̂ɔ-jà"
+          },
+          {
+            "th": "make it right",
+            "roman": "make it right"
+          }
+        ]
+      },
+      {
+        "id": 23,
+        "startTime": 60.0,
+        "endTime": 63.0,
+        "translation": "告訴你我愛你，為什麼你不明白？",
+        "tokens": [
+          {
+            "th": "บอกว่า",
+            "roman": "bɔ̀ɔk-wâa"
+          },
+          {
+            "th": "ฉันรักเธอ",
+            "roman": "chǎn-rák-thoe"
+          },
+          {
+            "th": "ทำไม",
+            "roman": "tham-mai"
+          },
+          {
+            "th": "เธอไม่เข้าใจ",
+            "roman": "thoe-mâi-khâo-jai"
+          }
+        ]
+      },
+      {
+        "id": 24,
+        "startTime": 63.0,
+        "endTime": 66.0,
+        "translation": "寶貝告訴我你到底想要什麼",
+        "tokens": [
+          {
+            "th": "baby tell me what you want",
+            "roman": "baby tell me what you want"
+          },
+          {
+            "th": "นักหนา",
+            "roman": "nák-nǎa"
+          }
+        ]
+      },
+      {
+        "id": 25,
+        "startTime": 66.0,
+        "endTime": 69.0,
+        "translation": "你已經看見我的努力了吧",
+        "tokens": [
+          {
+            "th": "เธอ",
+            "roman": "thoe"
+          },
+          {
+            "th": "มองเห็น",
+            "roman": "mɔɔng-hěn"
+          },
+          {
+            "th": "ความพยายาม",
+            "roman": "khwaam-phá-yaa-yaam"
+          },
+          {
+            "th": "แล้วนะ",
+            "roman": "láew-ná"
+          }
+        ]
+      },
+      {
+        "id": 26,
+        "startTime": 69.0,
+        "endTime": 74.0,
+        "translation": "所以慢慢來，然後讓我知道就好",
+        "tokens": [
+          {
+            "th": "So just take your time",
+            "roman": "So just take your time"
+          },
+          {
+            "th": "and just let me know",
+            "roman": "and just let me know"
+          }
+        ]
+      },
+      {
+        "id": 27,
+        "startTime": 74.0,
+        "endTime": 79.0,
+        "translation": "我們的國籍不一樣又怎樣？我是中國人又怎樣？",
+        "tokens": [
+          {
+            "th": "สัญชาติ",
+            "roman": "sǎn-châat"
+          },
+          {
+            "th": "เรา",
+            "roman": "rao"
+          },
+          {
+            "th": "ไม่เหมือนกัน",
+            "roman": "mâi-mǔan-kan"
+          },
+          {
+            "th": "แล้วไง",
+            "roman": "láew-ngai"
+          },
+          {
+            "th": "ฉัน",
+            "roman": "chǎn"
+          },
+          {
+            "th": "เป็นคนจีน",
+            "roman": "pen-khon-jiin"
+          },
+          {
+            "th": "แล้วไง",
+            "roman": "láew-ngai"
+          }
+        ]
+      },
+      {
+        "id": 28,
+        "startTime": 79.0,
+        "endTime": 84.0,
+        "translation": "我也是全心全意愛你，泰文我也還算會說一點",
+        "tokens": [
+          {
+            "th": "ฉันก็",
+            "roman": "chǎn-gɔ̂ɔ"
+          },
+          {
+            "th": "รักเธอ",
+            "roman": "rák-thoe"
+          },
+          {
+            "th": "หมดหัวใจ",
+            "roman": "mòt-hǔa-jai"
+          },
+          {
+            "th": "ภาษาไทย",
+            "roman": "phaa-sǎa-thai"
+          },
+          {
+            "th": "ฉันก็",
+            "roman": "chǎn-gɔ̂ɔ"
+          },
+          {
+            "th": "พอพูดได้",
+            "roman": "phɔɔ-phûut-dâai"
+          }
+        ]
+      },
+      {
+        "id": 29,
+        "startTime": 84.0,
+        "endTime": 89.0,
+        "translation": "如果說這首歌是寫給你的，你會相信嗎？",
+        "tokens": [
+          {
+            "th": "ถ้า",
+            "roman": "thâa"
+          },
+          {
+            "th": "บอกว่า",
+            "roman": "bɔ̀ɔk-wâa"
+          },
+          {
+            "th": "เพลงนี้",
+            "roman": "phleeng-níi"
+          },
+          {
+            "th": "แต่งให้เธอ",
+            "roman": "tàeng-hâi-thoe"
+          },
+          {
+            "th": "เธอจะเชื่อไหม",
+            "roman": "thoe-jà-chûuea-mǎi"
+          }
+        ]
+      },
+      {
+        "id": 30,
+        "startTime": 89.0,
+        "endTime": 94.0,
+        "translation": "我會為你做任何事，那你又會有多愛我？",
+        "tokens": [
+          {
+            "th": "I'll do everything for u",
+            "roman": "I'll do everything for u"
+          },
+          {
+            "th": "แล้วส่วน",
+            "roman": "láew-sùan"
+          },
+          {
+            "th": "เธอจะรักฉัน",
+            "roman": "thoe-jà-rák-chǎn"
+          },
+          {
+            "th": "ขนาดไหน",
+            "roman": "khà-nàat-nǎi"
+          }
+        ]
+      },
+      {
+        "id": 31,
+        "startTime": 94.0,
+        "endTime": 97.0,
+        "translation": "聽好，可以愛我一下嗎？",
+        "tokens": [
+          {
+            "th": "Listen up",
+            "roman": "Listen up"
+          },
+          {
+            "th": "รักฉันหน่อยได้ไหม",
+            "roman": "rák-chǎn-nɔ̀i-dâai-mǎi"
+          }
+        ]
+      },
+      {
+        "id": 32,
+        "startTime": 97.0,
+        "endTime": 101.0,
+        "translation": "每天想你想到快受不了，為什麼這麼折磨我我不明白",
+        "tokens": [
+          {
+            "th": "คิดถึงเธอทุกวัน",
+            "roman": "khít-thǔeng-thoe-thúk-wan"
+          },
+          {
+            "th": "จนฉันไม่ไหว",
+            "roman": "jon-chǎn-mâi-wǎi"
+          },
+          {
+            "th": "ทำไมทรมานอย่างนี้",
+            "roman": "tham-mai-thɔɔ-rá-maan-yàang-níi"
+          },
+          {
+            "th": "ฉันไม่เข้าใจ",
+            "roman": "chǎn-mâi-khâo-jai"
+          }
+        ]
+      },
+      {
+        "id": 33,
+        "startTime": 101.0,
+        "endTime": 105.0,
+        "translation": "你可以來跟我解釋一下嗎？",
+        "tokens": [
+          {
+            "th": "เธอมาอธิบาย",
+            "roman": "thoe-maa-à-thí-baai"
+          },
+          {
+            "th": "ให้หน่อยได้ไหม",
+            "roman": "hâi-nɔ̀i-dâai-mǎi"
+          }
+        ]
+      },
+      {
+        "id": 34,
+        "startTime": 105.0,
+        "endTime": 110.0,
+        "translation": "我願意放棄一切，只為成為你喜歡的人",
+        "tokens": [
+          {
+            "th": "ฉันยอมทิ้งทุกอย่าง",
+            "roman": "chǎn-yɔɔm-thíng-thúk-yàang"
+          },
+          {
+            "th": "เพื่อจะเป็น",
+            "roman": "phûea-jà-pen"
+          },
+          {
+            "th": "คนที่เธอชอบ",
+            "roman": "khon-thîi-thoe-chɔ̂ɔp"
+          }
+        ]
+      },
+      {
+        "id": 35,
+        "startTime": 110.0,
+        "endTime": 116.0,
+        "translation": "我想要的也只不過是一個答案",
+        "tokens": [
+          {
+            "th": "ที่ฉันต้องการ",
+            "roman": "thîi-chǎn-tɔ̂ng-gaan"
+          },
+          {
+            "th": "ก็เพียงแค่คำตอบ",
+            "roman": "gɔ̂ɔ-phiiang-khâe-kham-tɔ̀ɔp"
+          }
+        ]
+      },
+      {
+        "id": 36,
+        "startTime": 116.0,
+        "endTime": 175.0,
+        "translation": "如果說我不是泰國人、沒有機會、學泰文太難，想去哈爾濱玩雪與青島看海",
+        "tokens": [
+          {
+            "th": "ถ้าบอกว่าฉันไม่ใช่คนไทย",
+            "roman": "thâa-bɔ̀ɔk-wâa-chǎn-mâi-châi-khon-thai"
+          },
+          {
+            "th": "แล้วฉันยังมีโอกาสไหม",
+            "roman": "láew-chǎn-yang-mii-oo-kàat-mǎi"
+          },
+          {
+            "th": "ถ้าพูดมาไม่เข้าใจ",
+            "roman": "thâa-phûut-maa-mâi-khâo-jai"
+          },
+          {
+            "th": "ฉันจะไปเรียนภาษาไทย",
+            "roman": "chǎn-jà-pai-riian-phaa-sǎa-thai"
+          },
+          {
+            "th": "แต่มันก็ยากชิบหาย",
+            "roman": "tàe-man-gɔ̂ɔ-yâak-chíp-hǎai"
+          },
+          {
+            "th": "ฉันขอเวลาหน่อยได้ไหม",
+            "roman": "chǎn-khɔ̌ɔ-wee-laa-nɔ̀i-dâai-mǎi"
+          },
+          {
+            "th": "ด.ต.บ.",
+            "roman": "dɔɔ-tɔɔ-bɔɔ"
+          },
+          {
+            "th": "สวัสดีสบายดีไหม",
+            "roman": "sà-wàt-dii-sà-baai-dii-mǎi"
+          },
+          {
+            "th": "เธอชอบหนุ่มจีนหรือเปล่า",
+            "roman": "thoe-chɔ̂ɔp-nùm-jiin-rǔue-plào"
+          },
+          {
+            "th": "เธอชอบ me จริงหรือเปล่า",
+            "roman": "thoe-chɔ̂ɔp-me-jing-rǔue-plào"
+          },
+          {
+            "th": "ถ้าชอบ me จริงก็ต้องพูด我爱你ไม่ใช่你好",
+            "roman": "thâa-chɔ̂ɔp-me-jing-gɔ̂ɔ-tɔ̂ng-phûut-wǒ-ài-nǐ-mâi-châi-nǐ-hǎo"
+          },
+          {
+            "th": "เธอเคยไปเมืองจีนหรือเปล่า",
+            "roman": "thoe-khoei-pai-muuang-jiin-rǔue-plào"
+          },
+          {
+            "th": "หรือจะไปกับฉันright now",
+            "roman": "rǔue-jà-pai-kàp-chǎn-right-now"
+          },
+          {
+            "th": "เล่นหิมะที่哈尔滨",
+            "roman": "lên-hì-má-thîi-Hā'ěrbīn"
+          },
+          {
+            "th": "แล้วไปดูทะเลที่青岛",
+            "roman": "láew-pai-duu-thá-lee-thîi-Qīngdǎo"
+          }
+        ]
+      }
+    ]
+  }
 ];
 
 function getBuiltinMap(){
@@ -289,7 +2721,12 @@ function currentVideoId(){
  return getVideoId($("videoUrl").value)||activeVideoId||SONG_1_ID;
 }
 function buildLyricPrompt(vid){
- return `請幫我針對 YouTube 歌曲影片（ID：${vid}，網址：https://www.youtube.com/watch?v=${vid}）整理泰語跟讀歌詞 JSON。\n我會在下方貼上該影片的 CC 字幕或歌詞；請把每句泰文斷詞放入 tokens（每詞含 th 泰文與 roman 羅馬拼音＋聲調），並附上合理的 startTime、endTime（秒數）與繁體中文 translation。只輸出純 JSON 陣列：\n[{"id":1,"startTime":10.0,"endTime":14.0,"translation":"...","tokens":[{"th":"...","roman":"..."}]}]\n\n【請在下方貼上 CC 歌詞】\n`;
+ return `請幫我針對 YouTube 歌曲影片（ID：${vid}，網址：https://www.youtube.com/watch?v=${vid}）整理泰語跟讀歌詞 JSON。
+我會在下方貼上該影片的 CC 字幕或歌詞；請把每句泰文斷詞放入 tokens（每詞含 th 泰文與 roman 羅馬拼音＋聲調），並附上合理的 startTime、endTime（秒數）與繁體中文 translation。只輸出純 JSON 陣列：
+[{"id":1,"startTime":10.0,"endTime":14.0,"translation":"...","tokens":[{"th":"...","roman":"..."}]}]
+
+【請在下方貼上 CC 歌詞】
+`;
 }
 function copyLyricPrompt(){
  const vid=currentVideoId();
@@ -388,9 +2825,12 @@ function showFallback(errorCode, id){
  let reason="";
  if(errorCode===153){
   const localHint=!isHttpProtocol()
-   ? `\n\n【偵測到目前協定為 ${window.location.protocol}】本機檔案缺少合法 http/https 來源資訊。`
+   ? `
+
+【偵測到目前協定為 ${window.location.protocol}】本機檔案缺少合法 http/https 來源資訊。`
    : "";
-  reason="YouTube 未收到可辨識的 HTTP Referer／用戶端來源資訊，或目前嵌入環境受限。" + localHint + "\n建議使用 HTTPS 網址開啟；也可先使用內建跟讀時間軸練唱。";
+  reason="YouTube 未收到可辨識的 HTTP Referer／用戶端來源資訊，或目前嵌入環境受限。" + localHint + "
+建議使用 HTTPS 網址開啟；也可先使用內建跟讀時間軸練唱。";
  }else if(errorCode===150||errorCode===101){
   title="這首歌曲影片不允許外部嵌入播放";
   reason="歌曲權利方可能已關閉外部網站嵌入播放。你仍可點選「前往 YouTube 觀看影片」，或使用內建跟讀時間軸練唱。";
